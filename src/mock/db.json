@@ -1,0 +1,1289 @@
+{
+  "meta": {
+    "version": 1,
+    "seed": 20261211,
+    "generatedAt": "2026-12-11T09:00:00+08:00",
+    "anchorDate": "2026-12-11",
+    "note": "模拟数据，仅用于课程演示，人物与事件均为虚构"
+  },
+  "categories": [
+    {
+      "id": "card",
+      "name": "证件卡类",
+      "en": "Cards",
+      "color": "#3f6fa8"
+    },
+    {
+      "id": "electronics",
+      "name": "电子产品",
+      "en": "Electronics",
+      "color": "#166b57"
+    },
+    {
+      "id": "books",
+      "name": "书籍资料",
+      "en": "Books",
+      "color": "#b8781f"
+    },
+    {
+      "id": "keys",
+      "name": "钥匙",
+      "en": "Keys",
+      "color": "#8a6a3b"
+    },
+    {
+      "id": "clothing",
+      "name": "衣物",
+      "en": "Clothing",
+      "color": "#a85d6b"
+    },
+    {
+      "id": "sports",
+      "name": "运动器材",
+      "en": "Sports",
+      "color": "#3d7a5c"
+    },
+    {
+      "id": "umbrella",
+      "name": "雨伞水杯",
+      "en": "Umbrella",
+      "color": "#4a7dbf"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "en": "Others",
+      "color": "#6b7a75"
+    }
+  ],
+  "locations": [
+    {
+      "id": "bld2",
+      "name": "第二教学楼",
+      "short": "二教",
+      "aliases": [
+        "二教",
+        "二教学楼",
+        "教二",
+        "第二教学楼"
+      ]
+    },
+    {
+      "id": "lib",
+      "name": "图书馆",
+      "short": "图书馆",
+      "aliases": [
+        "图书馆",
+        "图书楼",
+        "图书馆一楼",
+        "图书馆三楼"
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": "第一食堂",
+      "short": "一食堂",
+      "aliases": [
+        "一食堂",
+        "食堂",
+        "第一食堂",
+        "饭堂"
+      ]
+    },
+    {
+      "id": "gym",
+      "name": "体育馆",
+      "short": "体育馆",
+      "aliases": [
+        "体育馆",
+        "球场",
+        "羽毛球馆",
+        "健身房"
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "实验楼",
+      "short": "实验楼",
+      "aliases": [
+        "实验楼",
+        "实验室",
+        "机房",
+        "计算中心"
+      ]
+    },
+    {
+      "id": "dorm",
+      "name": "东区宿舍",
+      "short": "东区宿舍",
+      "aliases": [
+        "东区宿舍",
+        "宿舍",
+        "东区",
+        "寝室"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "name": "陈嘉禾",
+      "studentNo": "2412190701",
+      "role": "student",
+      "college": "软件工程系",
+      "grade": "2024 级",
+      "avatarTone": "#166b57",
+      "phone": "138****2041",
+      "password": "123456"
+    },
+    {
+      "id": "u2",
+      "name": "李思远",
+      "studentNo": "2412190702",
+      "role": "student",
+      "college": "软件工程系",
+      "grade": "2024 级",
+      "avatarTone": "#3f6fa8",
+      "phone": "139****7782",
+      "password": "123456"
+    },
+    {
+      "id": "u3",
+      "name": "王雨桐",
+      "studentNo": "2412190703",
+      "role": "student",
+      "college": "计算机科学系",
+      "grade": "2023 级",
+      "avatarTone": "#a85d6b",
+      "phone": "137****5510",
+      "password": "123456"
+    },
+    {
+      "id": "u4",
+      "name": "赵子涵",
+      "studentNo": "2412190704",
+      "role": "student",
+      "college": "软件工程系",
+      "grade": "2024 级",
+      "avatarTone": "#b8781f",
+      "phone": "136****3308",
+      "password": "123456"
+    },
+    {
+      "id": "u5",
+      "name": "周明远",
+      "studentNo": "T2026001",
+      "role": "admin",
+      "college": "后勤保障处 · 失物招领点",
+      "grade": "值班教师",
+      "avatarTone": "#33443e",
+      "phone": "0571-8888****",
+      "password": "admin123"
+    }
+  ],
+  "items": [
+    {
+      "id": "LF20261210001",
+      "title": "黑色无线耳机（充电盒有贴纸）",
+      "category": "electronics",
+      "color": "黑色",
+      "locationId": "bld2",
+      "foundAt": "2026-12-10T15:40:00+08:00",
+      "description": "下午巡楼时在 302 教室最后一排靠窗座位捡到，装在灰色充电盒里，盒盖有一张卡通贴纸。已放至二教一楼服务台，工作日 8:30—20:30 可领取。",
+      "publicFeatures": [
+        "黑色入耳式",
+        "灰色充电盒",
+        "盒盖有贴纸"
+      ],
+      "secretFeature": "充电盒背面贴了一只蓝色小鲸鱼贴纸，右耳外壳有一道浅划痕",
+      "storage": "第二教学楼一楼服务台 A-02 号柜",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 218,
+      "hero": true
+    },
+    {
+      "id": "LF20261210011",
+      "title": "黑色有线耳机（3.5mm 接口）",
+      "category": "electronics",
+      "color": "黑色",
+      "locationId": "bld2",
+      "foundAt": "2026-12-10T14:05:00+08:00",
+      "description": "二教 302 教室讲台旁拾获，黑色有线耳机，3.5mm 圆孔插头，线材有使用痕迹。",
+      "publicFeatures": [
+        "黑色",
+        "有线",
+        "3.5mm 接口"
+      ],
+      "secretFeature": "线材靠近插头处缠了一圈白色绝缘胶带",
+      "storage": "第二教学楼一楼服务台 A-03 号柜",
+      "status": "claiming",
+      "publisherId": "u4",
+      "views": 65,
+      "hero": true
+    },
+    {
+      "id": "LF20261209002",
+      "title": "白色蓝牙耳机（单只右耳）",
+      "category": "electronics",
+      "color": "白色",
+      "locationId": "lib",
+      "foundAt": "2026-12-09T09:20:00+08:00",
+      "description": "图书馆三楼自习区桌面遗落，只有右耳一只，无充电盒。请描述耳机上的细节特征后认领。",
+      "publicFeatures": [
+        "白色",
+        "单只右耳",
+        "无充电盒"
+      ],
+      "secretFeature": "耳机柄内侧刻有姓名缩写 \"W.Y.T\"",
+      "storage": "图书馆一楼服务台 B-11 号柜",
+      "status": "claiming",
+      "publisherId": "u3",
+      "views": 134,
+      "hero": true
+    },
+    {
+      "id": "LF20261208003",
+      "title": "深蓝色保温杯（500ml）",
+      "category": "umbrella",
+      "color": "深蓝色",
+      "locationId": "bld2",
+      "foundAt": "2026-12-08T10:15:00+08:00",
+      "description": "二教二层自习区窗台拾获，杯身有轻微使用痕迹，杯底有防滑垫。",
+      "publicFeatures": [
+        "深蓝色",
+        "500ml",
+        "直饮杯盖"
+      ],
+      "secretFeature": "杯盖内侧贴有一张写有 \"考研加油\" 的黄色便签",
+      "storage": "第二教学楼一楼服务台 A-05 号柜",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 96,
+      "hero": true
+    },
+    {
+      "id": "LF20261208004",
+      "title": "校园一卡通（陈 * 禾）",
+      "category": "card",
+      "color": "蓝色",
+      "locationId": "canteen",
+      "foundAt": "2026-12-08T12:30:00+08:00",
+      "description": "食堂二楼靠窗餐桌拾获，卡面姓名部分已做遮挡处理，已由本人领取。",
+      "publicFeatures": [
+        "蓝色卡面",
+        "2024 级本科生"
+      ],
+      "secretFeature": "卡号后四位 2041",
+      "storage": "第一食堂服务台",
+      "status": "returned",
+      "publisherId": "u4",
+      "views": 61,
+      "hero": true
+    },
+    {
+      "id": "LF20261207005",
+      "title": "钥匙串（三把钥匙 + 小熊挂件）",
+      "category": "keys",
+      "color": "银色",
+      "locationId": "dorm",
+      "foundAt": "2026-12-07T19:05:00+08:00",
+      "description": "东区 6 号楼门厅地面拾到，三把钥匙，带一个棕色小熊挂件。",
+      "publicFeatures": [
+        "三把钥匙",
+        "棕色小熊挂件"
+      ],
+      "secretFeature": "其中一把钥匙柄上缠了红色胶带",
+      "storage": "东区宿舍管理室",
+      "status": "claiming",
+      "publisherId": "u1",
+      "views": 87,
+      "hero": true
+    },
+    {
+      "id": "LF20261206006",
+      "title": "考研数学复习全书（有笔记）",
+      "category": "books",
+      "color": "米色",
+      "locationId": "lib",
+      "foundAt": "2026-12-06T16:40:00+08:00",
+      "description": "图书馆三楼自习区遗落，书内有大量荧光笔笔记，扉页已做遮挡。",
+      "publicFeatures": [
+        "米色封面",
+        "书脊有磨损",
+        "内有笔记"
+      ],
+      "secretFeature": "第 128 页夹着一张蓝色便利贴，写着 \"洛必达法则再练 10 题\"",
+      "storage": "图书馆一楼服务台 B-03 号柜",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 152,
+      "hero": true
+    },
+    {
+      "id": "LF20261205007",
+      "title": "黑色自动折叠伞",
+      "category": "umbrella",
+      "color": "黑色",
+      "locationId": "lab",
+      "foundAt": "2026-12-05T18:10:00+08:00",
+      "description": "实验楼一楼门厅伞架遗留，自动伞，伞柄有磕碰痕迹。",
+      "publicFeatures": [
+        "黑色",
+        "自动折叠",
+        "伞柄有磕碰"
+      ],
+      "secretFeature": "伞骨内侧用记号笔写了一个 \"林\" 字",
+      "storage": "实验楼一楼值班室",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 73,
+      "hero": true
+    },
+    {
+      "id": "LF20261204008",
+      "title": "灰色连帽卫衣（L 码）",
+      "category": "clothing",
+      "color": "灰色",
+      "locationId": "gym",
+      "foundAt": "2026-12-04T20:25:00+08:00",
+      "description": "体育馆看台拾获，L 码，无明显品牌标识，洗后有轻微起球。",
+      "publicFeatures": [
+        "灰色",
+        "L 码",
+        "连帽"
+      ],
+      "secretFeature": "左袖口内侧缝有一块姓名布标",
+      "storage": "体育馆器材室",
+      "status": "available",
+      "publisherId": "u1",
+      "views": 44,
+      "hero": true
+    },
+    {
+      "id": "LF20261203009",
+      "title": "羽毛球拍（李宁，黑色手胶）",
+      "category": "sports",
+      "color": "黑色",
+      "locationId": "gym",
+      "foundAt": "2026-12-03T17:50:00+08:00",
+      "description": "羽毛球馆 3 号场拾获，已确认归还。",
+      "publicFeatures": [
+        "李宁牌",
+        "黑色手胶",
+        "拍套为深蓝色"
+      ],
+      "secretFeature": "拍杆底部刻有 \"WYT\" 三个字母",
+      "storage": "体育馆器材室",
+      "status": "returned",
+      "publisherId": "u3",
+      "views": 118,
+      "hero": true
+    },
+    {
+      "id": "LF20261210010",
+      "title": "黑框眼镜（度数较高）",
+      "category": "other",
+      "color": "黑色",
+      "locationId": "bld2",
+      "foundAt": "2026-12-10T18:10:00+08:00",
+      "description": "二教一楼大厅长椅拾获，黑色全框，镜片较厚，配深灰色镜盒。",
+      "publicFeatures": [
+        "黑色全框",
+        "深灰色镜盒"
+      ],
+      "secretFeature": "左镜腿内侧有白色划痕，镜盒里有一块浅蓝色眼镜布",
+      "storage": "第二教学楼一楼服务台 A-07 号柜",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 52,
+      "hero": true
+    },
+    {
+      "id": "LF20261125021",
+      "title": "米色身份证",
+      "category": "card",
+      "color": "米色",
+      "locationId": "lib",
+      "foundAt": "2026-11-25T19:38:00+08:00",
+      "description": "在图书馆借阅区拾到，外观米色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "米色",
+        "带收纳套"
+      ],
+      "secretFeature": "背面有卡通贴纸",
+      "storage": "图书馆管理室待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 180,
+      "hero": false
+    },
+    {
+      "id": "LF20261122022",
+      "title": "墨绿色耳机充电盒",
+      "category": "electronics",
+      "color": "墨绿色",
+      "locationId": "lab",
+      "foundAt": "2026-11-22T14:52:00+08:00",
+      "description": "在实验楼电梯口拾到，外观墨绿色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "墨绿色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "内侧贴有姓名贴",
+      "storage": "实验楼服务台待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 100,
+      "hero": false
+    },
+    {
+      "id": "LF20261121023",
+      "title": "银色数据结构教材",
+      "category": "books",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-11-21T16:43:00+08:00",
+      "description": "在图书馆存包柜旁拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "无明显标识"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "图书馆服务台待领区",
+      "status": "available",
+      "publisherId": "u1",
+      "views": 236,
+      "hero": false
+    },
+    {
+      "id": "LF20261123024",
+      "title": "银色自行车钥匙",
+      "category": "keys",
+      "color": "银色",
+      "locationId": "lab",
+      "foundAt": "2026-11-23T12:53:00+08:00",
+      "description": "在实验楼一楼门厅拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "带收纳套"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼服务台待领区",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 140,
+      "hero": false
+    },
+    {
+      "id": "LF20261123025",
+      "title": "棕色针织围巾",
+      "category": "clothing",
+      "color": "棕色",
+      "locationId": "lib",
+      "foundAt": "2026-11-23T20:12:00+08:00",
+      "description": "在图书馆三楼自习区拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "棕色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "挂件上系了红绳",
+      "storage": "图书馆服务台待领区",
+      "status": "available",
+      "publisherId": "u1",
+      "views": 253,
+      "hero": false
+    },
+    {
+      "id": "LF20261124026",
+      "title": "墨绿色护腕",
+      "category": "sports",
+      "color": "墨绿色",
+      "locationId": "lab",
+      "foundAt": "2026-11-24T08:40:00+08:00",
+      "description": "在实验楼一楼门厅拾到，外观墨绿色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "墨绿色",
+        "带收纳套"
+      ],
+      "secretFeature": "有轻微划痕",
+      "storage": "实验楼服务台待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 70,
+      "hero": false
+    },
+    {
+      "id": "LF20261120027",
+      "title": "棕色玻璃水杯",
+      "category": "umbrella",
+      "color": "棕色",
+      "locationId": "lib",
+      "foundAt": "2026-11-20T12:53:00+08:00",
+      "description": "在图书馆二层靠窗座位拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "棕色",
+        "外观完好"
+      ],
+      "secretFeature": "挂件上系了红绳",
+      "storage": "图书馆值班室待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 195,
+      "hero": false
+    },
+    {
+      "id": "LF20261130028",
+      "title": "黑色钱包",
+      "category": "other",
+      "color": "黑色",
+      "locationId": "lab",
+      "foundAt": "2026-11-30T12:22:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观黑色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "黑色",
+        "无明显标识"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 247,
+      "hero": false
+    },
+    {
+      "id": "LF20261123029",
+      "title": "深蓝色银行卡",
+      "category": "card",
+      "color": "深蓝色",
+      "locationId": "lib",
+      "foundAt": "2026-11-23T10:49:00+08:00",
+      "description": "在图书馆二层靠窗座位拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "深蓝色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "有轻微划痕",
+      "storage": "图书馆服务台待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 13,
+      "hero": false
+    },
+    {
+      "id": "LF20261117030",
+      "title": "棕色耳机充电盒",
+      "category": "electronics",
+      "color": "棕色",
+      "locationId": "lab",
+      "foundAt": "2026-11-17T11:32:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "棕色",
+        "外观完好"
+      ],
+      "secretFeature": "内侧贴有姓名贴",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 284,
+      "hero": false
+    },
+    {
+      "id": "LF20261117031",
+      "title": "灰色数据结构教材",
+      "category": "books",
+      "color": "灰色",
+      "locationId": "lib",
+      "foundAt": "2026-11-17T20:46:00+08:00",
+      "description": "在图书馆二层靠窗座位拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "灰色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "背面有卡通贴纸",
+      "storage": "图书馆管理室待领区",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 63,
+      "hero": false
+    },
+    {
+      "id": "LF20261203032",
+      "title": "白色宿舍钥匙",
+      "category": "keys",
+      "color": "白色",
+      "locationId": "lab",
+      "foundAt": "2026-12-03T14:18:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观白色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "白色",
+        "带收纳套"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 181,
+      "hero": false
+    },
+    {
+      "id": "LF20261122033",
+      "title": "银色防晒外套",
+      "category": "clothing",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-11-22T15:58:00+08:00",
+      "description": "在图书馆三楼自习区拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "无明显标识"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "图书馆服务台待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 91,
+      "hero": false
+    },
+    {
+      "id": "LF20261118034",
+      "title": "棕色羽毛球拍",
+      "category": "sports",
+      "color": "棕色",
+      "locationId": "lab",
+      "foundAt": "2026-11-18T08:16:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "棕色",
+        "无明显标识"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 305,
+      "hero": false
+    },
+    {
+      "id": "LF20261126035",
+      "title": "红色折叠雨伞",
+      "category": "umbrella",
+      "color": "红色",
+      "locationId": "lib",
+      "foundAt": "2026-11-26T11:25:00+08:00",
+      "description": "在图书馆借阅区拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "红色",
+        "无明显标识"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "图书馆服务台待领区",
+      "status": "available",
+      "publisherId": "u1",
+      "views": 226,
+      "hero": false
+    },
+    {
+      "id": "LF20261204036",
+      "title": "墨绿色耳机收纳盒",
+      "category": "other",
+      "color": "墨绿色",
+      "locationId": "lab",
+      "foundAt": "2026-12-04T18:26:00+08:00",
+      "description": "在实验楼电梯口拾到，外观墨绿色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "墨绿色",
+        "带收纳套"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 256,
+      "hero": false
+    },
+    {
+      "id": "LF20261112037",
+      "title": "银色学生证",
+      "category": "card",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-11-12T20:30:00+08:00",
+      "description": "在图书馆一楼服务台拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "背面有卡通贴纸",
+      "storage": "图书馆管理室待领区",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 165,
+      "hero": false
+    },
+    {
+      "id": "LF20261121038",
+      "title": "米色有线耳机",
+      "category": "electronics",
+      "color": "米色",
+      "locationId": "lab",
+      "foundAt": "2026-11-21T17:31:00+08:00",
+      "description": "在实验楼A305 机房拾到，外观米色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "米色",
+        "带收纳套"
+      ],
+      "secretFeature": "背面有卡通贴纸",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u2",
+      "views": 229,
+      "hero": false
+    },
+    {
+      "id": "LF20261202039",
+      "title": "红色概率论习题集",
+      "category": "books",
+      "color": "红色",
+      "locationId": "lib",
+      "foundAt": "2026-12-02T11:53:00+08:00",
+      "description": "在图书馆存包柜旁拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "红色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "内侧贴有姓名贴",
+      "storage": "图书馆管理室待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 190,
+      "hero": false
+    },
+    {
+      "id": "LF20261128040",
+      "title": "黑色自行车钥匙",
+      "category": "keys",
+      "color": "黑色",
+      "locationId": "lab",
+      "foundAt": "2026-11-28T09:49:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观黑色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "黑色",
+        "带收纳套"
+      ],
+      "secretFeature": "挂件上系了红绳",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 127,
+      "hero": false
+    },
+    {
+      "id": "LF20261128041",
+      "title": "银色手套",
+      "category": "clothing",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-11-28T09:24:00+08:00",
+      "description": "在图书馆一楼服务台拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "无明显标识"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "图书馆服务台待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 108,
+      "hero": false
+    },
+    {
+      "id": "LF20261127042",
+      "title": "灰色护腕",
+      "category": "sports",
+      "color": "灰色",
+      "locationId": "lab",
+      "foundAt": "2026-11-27T16:42:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "灰色",
+        "带收纳套"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼值班室待领区",
+      "status": "available",
+      "publisherId": "u3",
+      "views": 190,
+      "hero": false
+    },
+    {
+      "id": "LF20261125043",
+      "title": "深蓝色折叠雨伞",
+      "category": "umbrella",
+      "color": "深蓝色",
+      "locationId": "lib",
+      "foundAt": "2026-11-25T09:35:00+08:00",
+      "description": "在图书馆借阅区拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "深蓝色",
+        "无明显标识"
+      ],
+      "secretFeature": "内侧贴有姓名贴",
+      "storage": "图书馆管理室待领区",
+      "status": "available",
+      "publisherId": "u4",
+      "views": 241,
+      "hero": false
+    },
+    {
+      "id": "LF20261130044",
+      "title": "白色化妆包",
+      "category": "other",
+      "color": "白色",
+      "locationId": "lab",
+      "foundAt": "2026-11-30T14:45:00+08:00",
+      "description": "在实验楼一楼门厅拾到，外观白色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "白色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼管理室待领区",
+      "status": "available",
+      "publisherId": "u1",
+      "views": 296,
+      "hero": false
+    },
+    {
+      "id": "LF20261114045",
+      "title": "红色图书借阅卡",
+      "category": "card",
+      "color": "红色",
+      "locationId": "lib",
+      "foundAt": "2026-11-14T14:18:00+08:00",
+      "description": "在图书馆借阅区拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "红色",
+        "外观完好"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "图书馆值班室待领区",
+      "status": "pending_review",
+      "publisherId": "u2",
+      "views": 19,
+      "hero": false
+    },
+    {
+      "id": "LF20261125046",
+      "title": "灰色有线耳机",
+      "category": "electronics",
+      "color": "灰色",
+      "locationId": "lab",
+      "foundAt": "2026-11-25T19:38:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "灰色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "夹层里有一张便签",
+      "storage": "实验楼服务台待领区",
+      "status": "pending_review",
+      "publisherId": "u1",
+      "views": 67,
+      "hero": false
+    },
+    {
+      "id": "LF20261124047",
+      "title": "黑色线性代数笔记本",
+      "category": "books",
+      "color": "黑色",
+      "locationId": "lib",
+      "foundAt": "2026-11-24T17:44:00+08:00",
+      "description": "在图书馆借阅区拾到，外观黑色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "黑色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "挂件上系了红绳",
+      "storage": "图书馆服务台待领区",
+      "status": "pending_review",
+      "publisherId": "u1",
+      "views": 243,
+      "hero": false
+    },
+    {
+      "id": "LF20261207048",
+      "title": "红色柜子钥匙",
+      "category": "keys",
+      "color": "红色",
+      "locationId": "lab",
+      "foundAt": "2026-12-07T18:11:00+08:00",
+      "description": "在实验楼一楼门厅拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "红色",
+        "无明显标识"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼服务台待领区",
+      "status": "pending_review",
+      "publisherId": "u4",
+      "views": 188,
+      "hero": false
+    },
+    {
+      "id": "LF20261201049",
+      "title": "银色棒球帽",
+      "category": "clothing",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-12-01T11:36:00+08:00",
+      "description": "在图书馆存包柜旁拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "外观完好"
+      ],
+      "secretFeature": "挂件上系了红绳",
+      "storage": "图书馆值班室待领区",
+      "status": "pending_review",
+      "publisherId": "u3",
+      "views": 246,
+      "hero": false
+    },
+    {
+      "id": "LF20261122050",
+      "title": "棕色羽毛球拍",
+      "category": "sports",
+      "color": "棕色",
+      "locationId": "lab",
+      "foundAt": "2026-11-22T11:58:00+08:00",
+      "description": "在实验楼实验室走廊拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "棕色",
+        "无明显标识"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼服务台待领区",
+      "status": "pending_review",
+      "publisherId": "u4",
+      "views": 17,
+      "hero": false
+    },
+    {
+      "id": "LF20261115051",
+      "title": "深蓝色玻璃水杯",
+      "category": "umbrella",
+      "color": "深蓝色",
+      "locationId": "lib",
+      "foundAt": "2026-11-15T12:57:00+08:00",
+      "description": "在图书馆存包柜旁拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "深蓝色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "刻有姓名缩写",
+      "storage": "图书馆服务台待领区",
+      "status": "claiming",
+      "publisherId": "u2",
+      "views": 238,
+      "hero": false
+    },
+    {
+      "id": "LF20261113052",
+      "title": "银色充电器",
+      "category": "other",
+      "color": "银色",
+      "locationId": "lab",
+      "foundAt": "2026-11-13T17:48:00+08:00",
+      "description": "在实验楼电梯口拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "无明显标识"
+      ],
+      "secretFeature": "有轻微划痕",
+      "storage": "实验楼值班室待领区",
+      "status": "claiming",
+      "publisherId": "u1",
+      "views": 98,
+      "hero": false
+    },
+    {
+      "id": "LF20261201053",
+      "title": "银色图书借阅卡",
+      "category": "card",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-12-01T09:44:00+08:00",
+      "description": "在图书馆三楼自习区拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "无明显标识"
+      ],
+      "secretFeature": "内侧贴有姓名贴",
+      "storage": "图书馆值班室待领区",
+      "status": "claiming",
+      "publisherId": "u2",
+      "views": 23,
+      "hero": false
+    },
+    {
+      "id": "LF20261122054",
+      "title": "灰色耳机充电盒",
+      "category": "electronics",
+      "color": "灰色",
+      "locationId": "lab",
+      "foundAt": "2026-11-22T17:44:00+08:00",
+      "description": "在实验楼电梯口拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "灰色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼服务台待领区",
+      "status": "claiming",
+      "publisherId": "u2",
+      "views": 226,
+      "hero": false
+    },
+    {
+      "id": "LF20261208055",
+      "title": "灰色高等数学（上册）教材",
+      "category": "books",
+      "color": "灰色",
+      "locationId": "lib",
+      "foundAt": "2026-12-08T13:38:00+08:00",
+      "description": "在图书馆一楼服务台拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "灰色",
+        "有使用痕迹"
+      ],
+      "secretFeature": "挂件上系了红绳",
+      "storage": "图书馆管理室待领区",
+      "status": "claiming",
+      "publisherId": "u3",
+      "views": 214,
+      "hero": false
+    },
+    {
+      "id": "LF20261208056",
+      "title": "深蓝色自行车钥匙",
+      "category": "keys",
+      "color": "深蓝色",
+      "locationId": "lab",
+      "foundAt": "2026-12-08T20:38:00+08:00",
+      "description": "在实验楼A305 机房拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "深蓝色",
+        "外观完好"
+      ],
+      "secretFeature": "底部有记号笔标记",
+      "storage": "实验楼服务台待领区",
+      "status": "returned",
+      "publisherId": "u3",
+      "views": 224,
+      "hero": false
+    },
+    {
+      "id": "LF20261118057",
+      "title": "深蓝色防晒外套",
+      "category": "clothing",
+      "color": "深蓝色",
+      "locationId": "lib",
+      "foundAt": "2026-11-18T17:58:00+08:00",
+      "description": "在图书馆借阅区拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "深蓝色",
+        "无明显标识"
+      ],
+      "secretFeature": "夹层里有一张便签",
+      "storage": "图书馆管理室待领区",
+      "status": "returned",
+      "publisherId": "u4",
+      "views": 217,
+      "hero": false
+    },
+    {
+      "id": "LF20261115058",
+      "title": "银色羽毛球拍",
+      "category": "sports",
+      "color": "银色",
+      "locationId": "lab",
+      "foundAt": "2026-11-15T08:29:00+08:00",
+      "description": "在实验楼A305 机房拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "带收纳套"
+      ],
+      "secretFeature": "有轻微划痕",
+      "storage": "实验楼服务台待领区",
+      "status": "returned",
+      "publisherId": "u1",
+      "views": 186,
+      "hero": false
+    },
+    {
+      "id": "LF20261123059",
+      "title": "银色玻璃水杯",
+      "category": "umbrella",
+      "color": "银色",
+      "locationId": "lib",
+      "foundAt": "2026-11-23T12:11:00+08:00",
+      "description": "在图书馆存包柜旁拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
+      "publicFeatures": [
+        "银色",
+        "外观完好"
+      ],
+      "secretFeature": "内侧贴有姓名贴",
+      "storage": "图书馆管理室待领区",
+      "status": "returned",
+      "publisherId": "u1",
+      "views": 53,
+      "hero": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL20261208001",
+      "itemId": "LF20261208004",
+      "applicantId": "u1",
+      "applicantName": "陈嘉禾",
+      "reason": "这是我周二中午在食堂二楼吃饭时落在桌上的校园卡，卡号后四位 2041。",
+      "evidence": "卡号后四位 2041，卡面有一道从右上角到中间的小划痕",
+      "contact": "138****2041",
+      "status": "approved",
+      "createdAt": "2026-12-09T14:10:00+08:00",
+      "reviewedAt": "2026-12-09T16:30:00+08:00",
+      "reviewerId": "u5",
+      "reviewNote": "信息核对一致，已当面交还。"
+    },
+    {
+      "id": "CL20261208002",
+      "itemId": "LF20261207005",
+      "applicantId": "u1",
+      "applicantName": "陈嘉禾",
+      "reason": "钥匙串像我室友的，他周四晚上说钥匙丢了，我帮他先登记一下。",
+      "evidence": "三把钥匙，小熊挂件",
+      "contact": "138****2041",
+      "status": "need_more",
+      "createdAt": "2026-12-08T20:12:00+08:00",
+      "reviewedAt": "2026-12-08T21:00:00+08:00",
+      "reviewerId": "u5",
+      "reviewNote": "请补充：挂件颜色、钥匙柄上的标记，以及本人学生证照片。"
+    },
+    {
+      "id": "CL20261207003",
+      "itemId": "LF20261203009",
+      "applicantId": "u3",
+      "applicantName": "王雨桐",
+      "reason": "周三在羽毛球馆 3 号场打球，走的时候把拍子落在场边了。",
+      "evidence": "拍杆底部刻有 WYT，手胶是上周刚换的黑色",
+      "contact": "137****5510",
+      "status": "approved",
+      "createdAt": "2026-12-05T19:00:00+08:00",
+      "reviewedAt": "2026-12-05T20:15:00+08:00",
+      "reviewerId": "u5",
+      "reviewNote": "刻字与描述一致，已归还。"
+    },
+    {
+      "id": "CL20261206004",
+      "itemId": "LF20261205007",
+      "applicantId": "u2",
+      "applicantName": "李思远",
+      "reason": "周五晚去实验楼交作业，出来下雨，伞可能落在门厅了。",
+      "evidence": "黑色自动伞，伞柄有磕碰",
+      "contact": "139****7782",
+      "status": "rejected",
+      "createdAt": "2026-12-06T21:30:00+08:00",
+      "reviewedAt": "2026-12-06T22:00:00+08:00",
+      "reviewerId": "u5",
+      "reviewNote": "伞骨内侧标记为 \"林\"，与申请人信息不符，暂不予通过。"
+    },
+    {
+      "id": "CL20261209005",
+      "itemId": "LF20261209002",
+      "applicantId": "u4",
+      "applicantName": "赵子涵",
+      "reason": "周二上午在图书馆三楼自习，走的时候只收了一只耳机。",
+      "evidence": "白色右耳，耳机柄内侧有姓名缩写",
+      "contact": "136****3308",
+      "status": "pending",
+      "createdAt": "2026-12-10T10:05:00+08:00",
+      "reviewedAt": null,
+      "reviewerId": null,
+      "reviewNote": ""
+    },
+    {
+      "id": "CL20261210006",
+      "itemId": "LF20261210011",
+      "applicantId": "u3",
+      "applicantName": "王雨桐",
+      "reason": "周四下午在 302 上完课，耳机好像忘在座位上了。",
+      "evidence": "黑色入耳式，充电盒是灰色的",
+      "contact": "137****5510",
+      "status": "pending",
+      "createdAt": "2026-12-10T08:45:00+08:00",
+      "reviewedAt": null,
+      "reviewerId": null,
+      "reviewNote": ""
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NT001",
+      "userId": "u1",
+      "type": "claim",
+      "title": "认领申请已通过",
+      "content": "你申请的「校园一卡通（陈 * 禾）」已通过审核，请携带学生证到第一食堂服务台领取。",
+      "relatedId": "LF20261208004",
+      "read": true,
+      "createdAt": "2026-12-09T16:32:00+08:00"
+    },
+    {
+      "id": "NT002",
+      "userId": "u1",
+      "type": "claim",
+      "title": "认领申请需要补充材料",
+      "content": "「钥匙串（三把钥匙 + 小熊挂件）」的认领申请需要补充：挂件颜色、钥匙柄上的标记。",
+      "relatedId": "LF20261207005",
+      "read": false,
+      "createdAt": "2026-12-08T21:02:00+08:00"
+    },
+    {
+      "id": "NT003",
+      "userId": "u1",
+      "type": "item",
+      "title": "你发布的物品已上架",
+      "content": "「灰色连帽卫衣（L 码）」已通过信息审核，现可在首页被检索到。",
+      "relatedId": "LF20261204008",
+      "read": false,
+      "createdAt": "2026-12-05T09:10:00+08:00"
+    },
+    {
+      "id": "NT004",
+      "userId": "u2",
+      "type": "claim",
+      "title": "认领申请未通过",
+      "content": "你对「黑色自动折叠伞」的认领申请未通过：伞骨内侧标记与申请人信息不符。",
+      "relatedId": "LF20261205007",
+      "read": false,
+      "createdAt": "2026-12-06T22:01:00+08:00"
+    },
+    {
+      "id": "NT005",
+      "userId": "u3",
+      "type": "system",
+      "title": "欢迎使用拾光",
+      "content": "你可以用一句话描述丢失经过，系统会自动帮你生成筛选条件，并在有匹配拾物时提醒你。",
+      "relatedId": null,
+      "read": true,
+      "createdAt": "2026-12-01T09:00:00+08:00"
+    }
+  ],
+  "subscriptions": [],
+  "stats": {
+    "totalItems": 50,
+    "returned": 6,
+    "available": 30,
+    "pendingReview": 6
+  }
+}

@@ -1,0 +1,108 @@
+/* ==========================================================================
+   拾光 · 设计令牌
+   Design tokens: color / type / space / radius / shadow / motion
+   ========================================================================== */
+
+:root {
+  /* 品牌色：松墨绿，取“失物归位、尘埃落定”的安定感，避开千篇一律的科技蓝 */
+  --brand-50: #ebf5f1;
+  --brand-100: #d5ebe4;
+  --brand-200: #acd8ca;
+  --brand-300: #7cbfac;
+  --brand-400: #4ba189;
+  --brand-500: #2a846c;
+  --brand-600: #166b57;
+  --brand-700: #0f5646;
+  --brand-800: #0b4337;
+
+  /* 辅助色：琥珀，用于待处理、待审核等需要被看见的状态 */
+  --accent-50: #fdf4e3;
+  --accent-100: #fae7c4;
+  --accent-400: #e8ae52;
+  --accent-500: #d9942f;
+  --accent-600: #b8781f;
+
+  /* 语义色 */
+  --success-500: #2a846c;
+  --success-50: #ebf5f1;
+  --warning-500: #d9942f;
+  --warning-50: #fdf4e3;
+  --danger-500: #c8483f;
+  --danger-50: #fbeeed;
+  --info-500: #3f6fa8;
+  --info-50: #eef3f9;
+
+  /* 中性色：带一点绿灰，和品牌色同源 */
+  --ink-900: #14201c;
+  --ink-800: #1f2d28;
+  --ink-700: #33443e;
+  --ink-600: #485a53;
+  --ink-500: #5e726b;
+  --ink-400: #7d8f88;
+  --ink-300: #a3b2ac;
+  --ink-200: #c9d4cf;
+  --line: #e2e9e5;
+  --line-strong: #d2dcd7;
+  --surface: #ffffff;
+  --surface-sunken: #f1f4f2;
+  --bg: #f6f8f6;
+
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* 字号阶梯 */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 46px;
+
+  /* 间距（4 的倍数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* 圆角 */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* 阴影：低饱和、低透明度，避免脏灰 */
+  --shadow-xs: 0 1px 2px rgba(20, 32, 28, 0.04);
+  --shadow-sm: 0 2px 8px -4px rgba(20, 32, 28, 0.12);
+  --shadow-md: 0 12px 28px -18px rgba(20, 32, 28, 0.28);
+  --shadow-lg: 0 28px 64px -32px rgba(20, 32, 28, 0.32);
+  --shadow-brand: 0 12px 24px -14px rgba(22, 107, 87, 0.55);
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+
+  /* 布局 */
+  --header-h: 68px;
+  --tabbar-h: 60px;
+  --container: 1200px;
+  --z-header: 100;
+  --z-tabbar: 100;
+  --z-drawer: 2000;
+}

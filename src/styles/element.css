@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Element Plus 主题覆盖
+   只改令牌与少量结构，不逐个组件 hack，保证升级可控
+   ========================================================================== */
+
+:root {
+  --el-color-primary: var(--brand-600);
+  --el-color-primary-light-3: var(--brand-400);
+  --el-color-primary-light-5: var(--brand-300);
+  --el-color-primary-light-7: var(--brand-200);
+  --el-color-primary-light-8: var(--brand-100);
+  --el-color-primary-light-9: var(--brand-50);
+  --el-color-primary-dark-2: var(--brand-700);
+
+  --el-color-success: var(--success-500);
+  --el-color-warning: var(--warning-500);
+  --el-color-danger: var(--danger-500);
+  --el-color-error: var(--danger-500);
+  --el-color-info: var(--info-500);
+
+  --el-text-color-primary: var(--ink-900);
+  --el-text-color-regular: var(--ink-700);
+  --el-text-color-secondary: var(--ink-500);
+  --el-text-color-placeholder: var(--ink-300);
+
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line);
+  --el-border-color-lighter: var(--line);
+  --el-border-color-extra-light: var(--surface-sunken);
+  --el-fill-color-blank: var(--surface);
+  --el-bg-color: var(--surface);
+  --el-bg-color-page: var(--bg);
+
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+
+  --el-font-size-base: 14px;
+  --el-font-family: var(--font-sans);
+
+  --el-box-shadow-light: var(--shadow-sm);
+  --el-box-shadow: var(--shadow-md);
+
+  --el-component-size: 38px;
+  --el-component-size-large: 44px;
+  --el-component-size-small: 30px;
+}
+
+/* 输入类控件：去掉内阴影，统一描边 */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px var(--line) inset;
+  background-color: var(--surface);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--line-strong) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--brand-500) inset;
+}
+
+.el-button {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--brand-600);
+  --el-button-border-color: var(--brand-600);
+  --el-button-hover-bg-color: var(--brand-500);
+  --el-button-hover-border-color: var(--brand-500);
+  --el-button-active-bg-color: var(--brand-700);
+  --el-button-active-border-color: var(--brand-700);
+}
+
+.el-button.is-round {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.el-card {
+  --el-card-border-radius: var(--radius-lg);
+  border-color: var(--line);
+}
+
+.el-dialog {
+  --el-dialog-border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.el-message-box {
+  border-radius: var(--radius-lg);
+}
+
+.el-tag {
+  --el-tag-border-radius: 6px;
+  font-weight: 500;
+}
+
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-hover-color: var(--brand-600);
+  font-weight: 500;
+}
+
+.el-table {
+  --el-table-border-color: var(--line);
+  --el-table-header-bg-color: var(--surface-sunken);
+  --el-table-header-text-color: var(--ink-600);
+  --el-table-row-hover-bg-color: var(--brand-50);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.el-drawer {
+  --el-drawer-padding-primary: var(--space-6);
+}
+
+.el-form-item__label {
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.el-tabs__item {
+  font-weight: 500;
+}
+
+.el-tabs__item.is-active {
+  font-weight: 700;
+}
