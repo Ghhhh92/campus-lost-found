@@ -144,7 +144,14 @@ async function goto(cdp, url, settle = 900) {
   await sleep(settle)
 }
 
-async function shoot(cdp, file, maxHeight = 3200) {
+async function shoot(cdp, file, maxHeight = 3200, viewport = false) {
+  if (viewport) {
+    const result = await cdp.send('Page.captureScreenshot', { format: 'png' })
+    const filePath = path.join(OUT_DIR, file)
+    await writeFile(filePath, Buffer.from(result.data, 'base64'))
+    console.log(`✓ ${file}  1440×900（视口）`)
+    return
+  }
   const metrics = await cdp.send('Page.getLayoutMetrics')
   const size = metrics.cssContentSize || metrics.contentSize
   const width = 1440
@@ -178,6 +185,28 @@ async function main() {
     { file: '08-信息审核-桌面.png', path: '/admin/items', user: byId.u5 },
     { file: '09-认领审核-桌面.png', path: '/admin/claims', user: byId.u5 },
     { file: '10-字典维护-桌面.png', path: '/admin/dictionary', user: byId.u5 },
+    {
+      file: '12-首页筛选-桌面.png',
+      path: '/',
+      user: byId.u1,
+      scrollY: 620,
+      viewport: true,
+    },
+    {
+      file: '11-A3解析-桌面.png',
+      path: '/',
+      user: byId.u1,
+      maxHeight: 2400,
+      prepare: `(() => {
+        const input = document.querySelector('.search__input')
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+        setter.call(input, '昨天下午在二教丢了深色耳机')
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+        document.querySelector('.search__btn').click()
+        return true
+      })()`,
+      waitAfter: 1200,
+    },
   ]
 
   const userDataDir = path.join(os.tmpdir(), `shiguang-shot-${Date.now()}`)
@@ -190,7 +219,15 @@ async function main() {
       await goto(cdp, `${BASE}/login`, 300)
       await setSession(cdp, token(shot.user.id), shot.user)
       await goto(cdp, `${BASE}${shot.path}`)
-      await shoot(cdp, shot.file, shot.maxHeight)
+      if (shot.prepare) {
+        await cdp.send('Runtime.evaluate', { expression: shot.prepare, returnByValue: true })
+        await sleep(shot.waitAfter || 800)
+      }
+      if (shot.scrollY) {
+        await cdp.send('Runtime.evaluate', { expression: `window.scrollTo(0, ${shot.scrollY})` })
+        await sleep(500)
+      }
+      await shoot(cdp, shot.file, shot.maxHeight, shot.viewport)
       await fetch(`http://127.0.0.1:${PORT}/json/close/${info.id}`)
     }
   } finally {
