@@ -4,7 +4,7 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow">CAMPUS LOST &amp; FOUND · 第二教学楼服务点</p>
+          <p class="eyebrow">SHIGUANG · CAMPUS LOST &amp; FOUND</p>
           <h1 class="hero__title">
             丢了的东西，<br />
             <em>也许正被人好好保管</em>
@@ -16,6 +16,7 @@
           <form class="search" role="search" @submit.prevent="onSearch">
             <el-icon class="search__icon" :size="19"><MagicStick /></el-icon>
             <input
+              ref="searchInput"
               v-model="rawQuery"
               class="search__input"
               type="search"
@@ -53,15 +54,19 @@
           <div class="preview">
             <div class="preview__head">
               <span class="preview__live"><i class="dot"></i> 实时匹配</span>
-              <span class="preview__count">3 条候选</span>
+              <span class="preview__count">示例 · 3 条候选</span>
             </div>
-            <div v-for="p in previews" :key="p.title" class="preview__row">
+            <div v-for="p in previews" :key="p.id" class="preview__row">
               <div class="preview__thumb">
-                <ItemIllustration :category="p.category" :color="p.color" />
+                <img :src="previewPhoto(p)" :alt="p.title" loading="eager" />
               </div>
               <div class="preview__text">
                 <strong>{{ p.title }}</strong>
                 <span>{{ p.meta }}</span>
+                <span class="preview__match">
+                  <i class="preview__match-track"><b :style="{ width: `${p.score}%` }"></b></i>
+                  <em class="numeric">匹配 {{ p.score }}%</em>
+                </span>
               </div>
               <StatusTag :status="p.status" size="sm" />
             </div>
@@ -71,6 +76,20 @@
         </aside>
       </div>
     </section>
+
+    <!-- A3 解析中 -->
+    <transition name="fade-slide">
+      <section v-if="parsing" class="container parse-wrap">
+        <div class="parse parse--loading card" aria-live="polite">
+          <span class="parse__scan" aria-hidden="true"></span>
+          <p class="parse__loading-text">
+            <el-icon class="is-loading" :size="16"><Loading /></el-icon>
+            正在拆解时间、地点和物品特征
+          </p>
+          <div class="parse__loading-chips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+    </transition>
 
     <!-- A3 解析结果 -->
     <transition name="fade-slide">
@@ -88,7 +107,12 @@
           </div>
 
           <div class="parse__chips">
-            <span v-for="chip in parseChips" :key="chip.key" class="chip chip--removable">
+            <span
+              v-for="(chip, index) in parseChips"
+              :key="chip.key"
+              class="chip chip--removable"
+              :style="{ '--i': index }"
+            >
               {{ chip.label }}
               <button type="button" :aria-label="`移除条件 ${chip.label}`" @click="chip.clear()">
                 <el-icon :size="11"><Close /></el-icon>
@@ -114,6 +138,14 @@
 
     <!-- 列表 -->
     <section class="container catalog">
+      <div class="catalog__head">
+        <div>
+          <p class="catalog__eyebrow">LOST &amp; FOUND ARCHIVE</p>
+          <h2>校园里的拾物档案</h2>
+        </div>
+        <p class="catalog__note">按分类浏览，或直接用上方一句话搜索</p>
+      </div>
+
       <div class="catalog__categories" role="tablist" aria-label="按分类筛选">
         <button
           type="button"
@@ -121,6 +153,7 @@
           :class="{ 'is-active': filters.category === 'all' }"
           @click="setCategory('all')"
         >
+          <el-icon class="cat-chip__icon" :size="14"><Grid /></el-icon>
           全部
           <span class="cat-chip__count numeric">{{ meta.totalVisible }}</span>
         </button>
@@ -132,6 +165,7 @@
           :class="{ 'is-active': filters.category === cat.id }"
           @click="setCategory(cat.id)"
         >
+          <el-icon class="cat-chip__icon" :size="14"><component :is="categoryIcon(cat.id)" /></el-icon>
           {{ cat.name }}
           <span class="cat-chip__count numeric">{{ cat.count }}</span>
         </button>
@@ -229,21 +263,37 @@
         />
       </div>
     </section>
+
+    <section v-if="!loading" class="container home-cta">
+      <div class="home-cta__inner">
+        <div class="home-cta__copy">
+          <p class="home-cta__eyebrow">STILL LOOKING?</p>
+          <h2>没找到？让下一条招领，正好是你的。</h2>
+          <p>发布你捡到的东西，或保存一句话订阅；新拾物通过审核时，我们会用站内消息提醒你。</p>
+        </div>
+        <div class="home-cta__actions">
+          <button type="button" class="home-cta__btn home-cta__btn--primary" @click="router.push('/publish')">
+            发布拾得物 <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="home-cta__btn" @click="focusSearch">用一句话找找</button>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import ItemCard from '@/components/ItemCard.vue'
-import ItemIllustration from '@/components/ItemIllustration.vue'
 import StatusTag from '@/components/StatusTag.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { itemApi, subscriptionApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import { useMetaStore } from '@/stores'
 import { parseQuery } from '@/utils/queryParser'
+import { itemPhoto } from '@/utils/itemImage'
 import { PAGE_SIZE, SORT_OPTIONS, TIME_RANGES } from '@/constants'
 
 const route = useRoute()
@@ -253,23 +303,58 @@ const auth = useAuthStore()
 
 const COLOR_OPTIONS = ['黑色', '白色', '灰色', '深蓝色', '银色', '棕色', '红色', '米色']
 
+const CATEGORY_ICONS = {
+  card: 'Postcard',
+  electronics: 'Headset',
+  books: 'Reading',
+  keys: 'Key',
+  clothing: 'ShoppingBag',
+  sports: 'Basketball',
+  umbrella: 'Umbrella',
+  other: 'MoreFilled',
+}
+
+const categoryIcon = (id) => CATEGORY_ICONS[id] || 'MoreFilled'
+
 const hints = ['昨天下午在二教丢了深色耳机', '今天上午在图书馆丢了校园卡', '前天晚上在体育馆丢了钥匙']
 
 const previews = [
   {
+    id: 'LF20261210001',
     title: '黑色无线耳机',
     meta: '第二教学楼 · 昨天 15:40',
     category: 'electronics',
-    color: '#166b57',
     status: 'available',
+    score: 92,
   },
-  { title: '深蓝色保温杯', meta: '第二教学楼 · 3 天前', category: 'umbrella', color: '#4a7dbf', status: 'available' },
-  { title: '校园一卡通', meta: '第一食堂 · 已归还', category: 'card', color: '#3f6fa8', status: 'returned' },
+  {
+    id: 'LF20261208003',
+    title: '深蓝色保温杯',
+    meta: '第二教学楼 · 3 天前',
+    category: 'umbrella',
+    status: 'available',
+    score: 81,
+  },
+  {
+    id: 'LF20261208004',
+    title: '校园一卡通',
+    meta: '第一食堂 · 已归还',
+    category: 'card',
+    status: 'returned',
+    score: 74,
+  },
 ]
 
+function previewPhoto(preview) {
+  return itemPhoto({ id: preview.id, category: preview.category })
+}
+
 const rawQuery = ref('')
+const searchInput = ref(null)
 const parseResult = ref(null)
+const parsing = ref(false)
 const saving = ref(false)
+let parseTimer = null
 
 const filters = reactive({
   keyword: '',
@@ -457,18 +542,30 @@ function applyHint(hint) {
   onSearch()
 }
 
+function focusSearch() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+  searchInput.value?.focus({ preventScroll: true })
+}
+
 function onSearch() {
   const text = rawQuery.value.trim()
   if (!text) {
     ElMessage.info('先说说你丢了什么，例如「昨天下午在二教丢了深色耳机」')
     return
   }
-  const result = parseQuery(text, {
-    locations: meta.locations,
-    categories: meta.categories,
-  })
-  parseResult.value = result
-  applyConditions(result.conditions, text)
+  clearTimeout(parseTimer)
+  parsing.value = true
+  parseResult.value = null
+  parseTimer = setTimeout(() => {
+    const result = parseQuery(text, {
+      locations: meta.locations,
+      categories: meta.categories,
+    })
+    parseResult.value = result
+    applyConditions(result.conditions, text)
+    parsing.value = false
+  }, 460)
 }
 
 function applyConditions(cond, fallbackText = '') {
@@ -509,6 +606,8 @@ function resetAll() {
 }
 
 function clearParse() {
+  clearTimeout(parseTimer)
+  parsing.value = false
   parseResult.value = null
   rawQuery.value = ''
   resetAll()
@@ -576,6 +675,8 @@ if (q.dateFrom) {
 if (q.hourFrom != null) filters.hourFrom = Number(q.hourFrom)
 if (q.hourTo != null) filters.hourTo = Number(q.hourTo)
 if (q.page) filters.page = Number(q.page) || 1
+
+onBeforeUnmount(() => clearTimeout(parseTimer))
 </script>
 
 <style scoped>
@@ -588,14 +689,40 @@ if (q.page) filters.page = Number(q.page) || 1
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(1200px 520px at 12% -10%, rgba(22, 107, 87, 0.1), transparent 60%),
-    radial-gradient(800px 400px at 92% 0%, rgba(232, 174, 82, 0.14), transparent 55%),
+    radial-gradient(1200px 520px at 12% -10%, rgba(22, 107, 87, 0.11), transparent 60%),
+    radial-gradient(800px 400px at 92% 0%, rgba(232, 174, 82, 0.15), transparent 55%),
     linear-gradient(180deg, #fbfcfb 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--line);
   padding: var(--space-16) 0 var(--space-12);
 }
 
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(22, 107, 87, 0.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 107, 87, 0.042) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 78%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -38%;
+  right: 4%;
+  width: 46%;
+  height: 170%;
+  background: linear-gradient(102deg, transparent 32%, rgba(232, 174, 82, 0.09) 48%, transparent 66%);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
 .hero__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: var(--space-12);
@@ -604,9 +731,9 @@ if (q.page) filters.page = Number(q.page) || 1
 
 .hero__title {
   margin-top: var(--space-4);
-  font-size: clamp(34px, 4.4vw, 54px);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-size: clamp(36px, 4.7vw, 58px);
+  line-height: 1.16;
+  letter-spacing: -0.026em;
   font-weight: 800;
   color: var(--ink-900);
 }
@@ -814,10 +941,18 @@ if (q.page) filters.page = Number(q.page) || 1
 }
 
 .preview__thumb {
-  width: 52px;
+  width: 54px;
+  aspect-ratio: 1;
   border-radius: var(--radius-sm);
   overflow: hidden;
   flex: none;
+  background: var(--surface-sunken);
+}
+
+.preview__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .preview__text {
@@ -837,9 +972,38 @@ if (q.page) filters.page = Number(q.page) || 1
   text-overflow: ellipsis;
 }
 
-.preview__text span {
+.preview__text > span:not(.preview__match) {
   font-size: 11px;
   color: var(--ink-400);
+}
+
+.preview__match {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview__match-track {
+  width: 64px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--brand-100);
+  overflow: hidden;
+}
+
+.preview__match-track b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--brand-500);
+}
+
+.preview__match em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--brand-600);
+  letter-spacing: 0.02em;
 }
 
 .preview__foot {
@@ -868,6 +1032,77 @@ if (q.page) filters.page = Number(q.page) || 1
   padding: var(--space-5) var(--space-6);
   border-color: var(--brand-200);
   box-shadow: var(--shadow-md);
+}
+
+.parse--loading {
+  position: relative;
+  overflow: hidden;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  border-color: var(--brand-100);
+}
+
+.parse__scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(22, 107, 87, 0.07) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: parse-scan 1.5s var(--ease-in-out) infinite;
+}
+
+@keyframes parse-scan {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.parse__loading-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--brand-700);
+}
+
+.parse__loading-chips {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.parse__loading-chips i {
+  width: 58px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  animation: chip-wait 1.3s var(--ease-in-out) infinite;
+}
+
+.parse__loading-chips i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.parse__loading-chips i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.parse__loading-chips i:nth-child(4) {
+  animation-delay: 360ms;
+}
+
+@keyframes chip-wait {
+  50% {
+    opacity: 0.45;
+    transform: translateY(-2px);
+  }
 }
 
 .parse__head {
@@ -969,9 +1204,52 @@ if (q.page) filters.page = Number(q.page) || 1
   background: rgba(22, 107, 87, 0.24);
 }
 
+.parse__chips .chip {
+  animation: chip-pop 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 60ms);
+}
+
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.96);
+  }
+}
+
 /* ---------- 列表 ---------- */
 .catalog {
   margin-top: var(--space-12);
+}
+
+.catalog__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog__eyebrow {
+  margin: 0 0 6px;
+  color: var(--brand-600);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.catalog__head h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.catalog__note {
+  margin: 0 0 4px;
+  color: var(--ink-400);
+  font-size: var(--text-xs);
 }
 
 .catalog__categories {
@@ -1017,6 +1295,14 @@ if (q.page) filters.page = Number(q.page) || 1
 .cat-chip__count {
   font-size: 11px;
   opacity: 0.6;
+}
+
+.cat-chip__icon {
+  opacity: 0.68;
+}
+
+.cat-chip.is-active .cat-chip__icon {
+  opacity: 0.9;
 }
 
 .catalog__toolbar {
@@ -1099,6 +1385,128 @@ if (q.page) filters.page = Number(q.page) || 1
   justify-content: center;
 }
 
+.home-cta {
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+
+.home-cta__inner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-10);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--brand-800) 0%, var(--brand-600) 62%, var(--brand-500) 100%);
+  box-shadow: 0 18px 40px rgba(11, 67, 55, 0.18);
+}
+
+.home-cta__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.home-cta__inner::after {
+  content: '';
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 148, 47, 0.32), transparent 66%);
+  pointer-events: none;
+}
+
+.home-cta__copy,
+.home-cta__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.home-cta__eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--accent-400);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.home-cta h2 {
+  max-width: 620px;
+  margin: 0 0 var(--space-3);
+  color: #fff;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.home-cta__copy > p:last-child {
+  max-width: 620px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.home-cta__actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.home-cta__btn {
+  height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.home-cta__btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.home-cta__btn--primary {
+  border-color: transparent;
+  background: var(--accent-500);
+  color: var(--ink-900);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.home-cta__btn--primary:hover {
+  background: var(--accent-400);
+}
+
+.home-cta__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 /* 骨架 */
 .sk-card {
   overflow: hidden;
@@ -1148,11 +1556,24 @@ if (q.page) filters.page = Number(q.page) || 1
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .home-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-cta__actions {
+    width: 100%;
+  }
 }
 
 @media (max-width: 768px) {
   .hero {
     padding: var(--space-10) 0 var(--space-10);
+  }
+
+  .hero__panel {
+    display: none;
   }
 
   .hero__title {
@@ -1192,6 +1613,14 @@ if (q.page) filters.page = Number(q.page) || 1
     padding: var(--space-4);
   }
 
+  .parse--loading {
+    min-height: 68px;
+  }
+
+  .parse__loading-chips {
+    display: none;
+  }
+
   .parse__head {
     flex-direction: column;
     gap: var(--space-2);
@@ -1199,6 +1628,16 @@ if (q.page) filters.page = Number(q.page) || 1
 
   .catalog {
     margin-top: var(--space-8);
+  }
+
+  .catalog__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .catalog__note {
+    margin-bottom: 0;
   }
 
   .catalog__categories {
@@ -1236,6 +1675,26 @@ if (q.page) filters.page = Number(q.page) || 1
 
   .pagination {
     margin-top: var(--space-8);
+  }
+
+  .home-cta {
+    margin-top: var(--space-8);
+  }
+
+  .home-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6);
+  }
+
+  .home-cta__actions {
+    width: 100%;
+  }
+
+  .home-cta__btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
   }
 }
 </style>

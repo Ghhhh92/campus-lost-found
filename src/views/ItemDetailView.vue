@@ -34,6 +34,7 @@
               <ItemIllustration v-else :category="item.category" :color="item.categoryColor" />
               <StatusTag :status="item.status" class="detail__status" />
             </div>
+            <p v-if="activeImage" class="detail__caption">演示数据 · 图片为虚构静物素材</p>
 
             <div v-if="item.images?.length > 1" class="detail__thumbs">
               <button
@@ -63,7 +64,10 @@
           <!-- 右：信息 -->
           <div class="detail__info">
             <div class="detail__head">
-              <p class="detail__cat" :style="{ color: item.categoryColor }">{{ item.categoryName }}</p>
+              <div class="detail__kicker">
+                <p class="detail__cat" :style="{ color: item.categoryColor }">{{ item.categoryName }}</p>
+                <span v-if="archiveNo" class="detail__archive numeric">档案编号 {{ archiveNo }}</span>
+              </div>
               <h1 class="detail__title">{{ item.title }}</h1>
               <p class="detail__sub">
                 由 {{ item.publisher?.name || '匿名同学' }} 于 {{ relativeTime(item.foundAt) }} 在
@@ -127,40 +131,62 @@
               <el-icon><UserFilled /></el-icon>
               这是你发布的拾物，审核进度可在个人中心查看。
             </div>
-
-            <div class="actions">
-              <template v-if="item.status === 'available'">
-                <el-button type="primary" size="large" round class="actions__main" @click="openClaim">
-                  <el-icon><Pointer /></el-icon>
-                  我要认领
-                </el-button>
-                <el-button size="large" round @click="copyLink">复制链接</el-button>
-              </template>
-
-              <template v-else-if="item.status === 'claiming'">
-                <el-button size="large" round disabled>已有认领申请，审核中</el-button>
-                <el-button size="large" round @click="copyLink">复制链接</el-button>
-              </template>
-
-              <template v-else-if="item.status === 'returned'">
-                <el-button size="large" round disabled>该物品已归还</el-button>
-                <el-button size="large" round @click="router.push('/')">看看其他失物</el-button>
-              </template>
-
-              <template v-else-if="item.status === 'pending_review'">
-                <el-button size="large" round disabled>信息审核中，暂不可认领</el-button>
-              </template>
-
-              <template v-else>
-                <el-button size="large" round @click="router.push('/')">返回列表</el-button>
-              </template>
-            </div>
-
-            <p class="actions__tip">
-              <el-icon :size="13"><InfoFilled /></el-icon>
-              认领申请提交后，值班人员会在 1 个工作日内核验并发送站内消息。
-            </p>
           </div>
+
+          <aside class="detail__rail">
+            <div class="claim-card">
+              <div class="claim-card__head">
+                <span class="claim-card__label">认领与交接</span>
+                <StatusTag :status="item.status" size="sm" />
+              </div>
+
+              <p class="claim-card__title">确认是你的东西？</p>
+
+              <div class="actions">
+                <template v-if="item.status === 'available'">
+                  <el-button type="primary" size="large" round class="actions__main" @click="openClaim">
+                    <el-icon><Pointer /></el-icon>
+                    我要认领
+                  </el-button>
+                  <el-button size="large" round @click="copyLink">复制链接</el-button>
+                </template>
+
+                <template v-else-if="item.status === 'claiming'">
+                  <el-button size="large" round disabled>已有认领申请，审核中</el-button>
+                  <el-button size="large" round @click="copyLink">复制链接</el-button>
+                </template>
+
+                <template v-else-if="item.status === 'returned'">
+                  <el-button size="large" round disabled>该物品已归还</el-button>
+                  <el-button size="large" round @click="router.push('/')">看看其他失物</el-button>
+                </template>
+
+                <template v-else-if="item.status === 'pending_review'">
+                  <el-button size="large" round disabled>信息审核中，暂不可认领</el-button>
+                </template>
+
+                <template v-else>
+                  <el-button size="large" round @click="router.push('/')">返回列表</el-button>
+                </template>
+              </div>
+
+              <dl class="claim-card__meta">
+                <div>
+                  <dt>保管位置</dt>
+                  <dd>{{ canSeeStorage ? item.storage || '服务点待领区' : '登录后查看' }}</dd>
+                </div>
+                <div>
+                  <dt>拾获地点</dt>
+                  <dd>{{ item.locationName }}</dd>
+                </div>
+              </dl>
+
+              <p class="actions__tip">
+                <el-icon :size="13"><InfoFilled /></el-icon>
+                认领申请提交后，值班人员会在 1 个工作日内核验并发送站内消息。
+              </p>
+            </div>
+          </aside>
         </div>
 
         <!-- 流程 -->
@@ -202,6 +228,14 @@
         <ClaimDrawer v-model="claimOpen" :item="item" @submitted="fetchDetail" />
       </template>
     </div>
+
+    <div v-if="item && item.status === 'available'" class="detail-mobile-bar">
+      <div class="detail-mobile-bar__meta">
+        <span>{{ item.categoryName }}</span>
+        <strong>{{ item.title }}</strong>
+      </div>
+      <el-button type="primary" round @click="openClaim">我要认领</el-button>
+    </div>
   </div>
 </template>
 
@@ -217,6 +251,7 @@ import ClaimDrawer from '@/components/ClaimDrawer.vue'
 import { itemApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import { formatDateTime, relativeTime } from '@/utils/format'
+import { itemPhoto, itemArchiveNo } from '@/utils/itemImage'
 
 const route = useRoute()
 const router = useRouter()
@@ -228,7 +263,11 @@ const error = ref('')
 const activeIndex = ref(0)
 const claimOpen = ref(false)
 
-const activeImage = computed(() => item.value?.images?.[activeIndex.value] || '')
+const activeImage = computed(() => {
+  if (!item.value) return ''
+  return item.value.images?.[activeIndex.value] || (activeIndex.value === 0 ? itemPhoto(item.value) : '')
+})
+const archiveNo = computed(() => itemArchiveNo(item.value))
 const canSeeStorage = computed(() => auth.isLoggedIn)
 
 const steps = computed(() => {
@@ -321,19 +360,72 @@ async function copyLink() {
 
 .detail__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: var(--space-10);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr) 296px;
+  grid-template-areas: 'media info rail';
+  gap: var(--space-8);
   align-items: start;
+}
+
+.detail__media-wrap {
+  grid-area: media;
+}
+
+.detail__info {
+  grid-area: info;
+}
+
+.detail__rail {
+  grid-area: rail;
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+}
+
+.claim-card {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.claim-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.claim-card__label {
+  color: var(--brand-600);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.claim-card__title {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .detail__media {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
+  box-shadow: 0 18px 40px -30px rgba(20, 32, 28, 0.35);
 }
 
 .detail__media :deep(.illus) {
   height: 100%;
+}
+
+.detail__caption {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-300);
+  text-align: right;
 }
 
 .detail__img {
@@ -413,10 +505,25 @@ async function copyLink() {
   background: var(--brand-300);
 }
 
+.detail__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
 .detail__cat {
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.detail__archive {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-300);
+  white-space: nowrap;
 }
 
 .detail__title {
@@ -535,23 +642,48 @@ async function copyLink() {
 }
 
 .actions {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actions :deep(.el-button) {
+  width: 100%;
+  margin-left: 0;
 }
 
 .actions__main {
-  flex: 1;
-  min-width: 200px;
+  box-shadow: 0 8px 18px rgba(22, 107, 87, 0.18);
+}
+
+.claim-card__meta {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.claim-card__meta dt {
+  color: var(--ink-400);
+  font-size: 11px;
+}
+
+.claim-card__meta dd {
+  margin: 2px 0 0;
+  color: var(--ink-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .actions__tip {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 5px;
   font-size: var(--text-xs);
+  line-height: 1.6;
   color: var(--ink-400);
 }
 
@@ -692,9 +824,77 @@ async function copyLink() {
   aspect-ratio: 4 / 3;
 }
 
+.detail-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .detail {
+    padding-bottom: 84px;
+  }
+
+  .detail__rail {
+    display: none;
+  }
+
+  .detail-mobile-bar {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+    left: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 10px 10px 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 14px 34px rgba(20, 32, 28, 0.16);
+    backdrop-filter: blur(12px);
+  }
+
+  .detail-mobile-bar__meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-mobile-bar__meta span {
+    color: var(--ink-400);
+    font-size: 11px;
+  }
+
+  .detail-mobile-bar__meta strong {
+    overflow: hidden;
+    color: var(--ink-800);
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 1280px) {
+  .detail__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'media info'
+      'rail rail';
+  }
+
+  .detail__rail {
+    position: static;
+  }
+}
+
 @media (max-width: 960px) {
   .detail__grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'media'
+      'info'
+      'rail';
     gap: var(--space-6);
   }
 

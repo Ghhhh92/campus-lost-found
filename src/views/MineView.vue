@@ -1,13 +1,41 @@
 <template>
   <div class="mine container">
-    <header class="mine__head">
-      <p class="mine__kicker">个人中心</p>
-      <h1>{{ auth.user?.name || '我的失物招领' }}</h1>
-      <p v-if="auth.user" class="mine__sub">{{ auth.user.college }} · {{ auth.user.grade }}</p>
+    <header class="mine__profile card">
+      <div class="mine__identity">
+        <span class="mine__avatar" :style="{ background: auth.user?.avatarTone || '#166b57' }">
+          {{ auth.user?.name?.slice(0, 1) || '我' }}
+        </span>
+        <div>
+          <p class="mine__kicker">MY SPACE · 个人中心</p>
+          <h1>{{ auth.user?.name || '我的失物招领' }}</h1>
+          <p v-if="auth.user" class="mine__sub">
+            {{ auth.user.college }} · {{ auth.user.grade }} · 学号 {{ auth.user.studentNo }}
+          </p>
+        </div>
+      </div>
+
+      <dl class="mine__stats">
+        <div>
+          <dt>我的发布</dt>
+          <dd class="numeric">{{ published.length }}</dd>
+        </div>
+        <div>
+          <dt>我的认领</dt>
+          <dd class="numeric">{{ claims.length }}</dd>
+        </div>
+        <div>
+          <dt>我的订阅</dt>
+          <dd class="numeric">{{ subscriptions.length }}</dd>
+        </div>
+        <div>
+          <dt>未读消息</dt>
+          <dd class="numeric">{{ notify.unread }}</dd>
+        </div>
+      </dl>
     </header>
 
-    <div class="mine__layout">
-      <aside class="mine__tabs" aria-label="个人中心导航">
+    <div class="mine__toolbar">
+      <div class="mine__tabs" role="tablist" aria-label="个人中心导航">
         <button
           v-for="tab in tabs"
           :key="tab.key"
@@ -16,122 +44,123 @@
           :class="{ 'is-active': activeTab === tab.key }"
           @click="switchTab(tab.key)"
         >
-          <el-icon :size="16"><component :is="tab.icon" /></el-icon>
+          <el-icon :size="15"><component :is="tab.icon" /></el-icon>
           <span>{{ tab.label }}</span>
           <i v-if="tab.key === 'notifications' && notify.unread" class="mine__badge">{{ notify.unread }}</i>
         </button>
-      </aside>
+      </div>
+      <p class="mine__count">
+        共 <strong class="numeric">{{ currentList.length }}</strong> 条
+      </p>
+    </div>
 
-      <section class="mine__content">
-        <div v-if="activeTab === 'notifications'">
-          <NotificationPanel />
+    <section class="mine__content">
+      <div v-if="activeTab === 'notifications'">
+        <NotificationPanel />
+      </div>
+
+      <template v-else>
+        <div v-if="loading" class="mine__list">
+          <div v-for="i in 3" :key="i" class="skeleton mine__skeleton"></div>
         </div>
 
-        <template v-else>
-          <div v-if="loading" class="mine__list">
-            <div v-for="i in 3" :key="i" class="skeleton mine__skeleton"></div>
-          </div>
+        <EmptyState
+          v-else-if="!currentList.length"
+          :title="tabs.find((t) => t.key === activeTab)?.emptyTitle || '暂时没有数据'"
+          :description="tabs.find((t) => t.key === activeTab)?.emptyDesc || ''"
+        >
+          <template v-if="activeTab === 'published'" #action>
+            <el-button type="primary" round @click="router.push('/publish')">去发布招领</el-button>
+          </template>
+        </EmptyState>
 
-          <EmptyState
-            v-else-if="!currentList.length"
-            :title="tabs.find((t) => t.key === activeTab)?.emptyTitle || '暂时没有数据'"
-            :description="tabs.find((t) => t.key === activeTab)?.emptyDesc || ''"
-          >
-            <template v-if="activeTab === 'published'" #action>
-              <el-button type="primary" round @click="router.push('/publish')">去发布招领</el-button>
-            </template>
-          </EmptyState>
-
-          <div v-else class="mine__list">
-            <article v-for="row in currentList" :key="row.id" class="mine__card card">
-              <template v-if="activeTab === 'published'">
-                <div class="mine__card-head">
-                  <StatusTag :status="row.status" />
-                  <span class="mine__time">{{ formatDateTime(row.foundAt) }}</span>
+        <div v-else class="mine__list">
+          <article v-for="row in currentList" :key="row.id" class="mine__card card">
+            <template v-if="activeTab === 'published'">
+              <div class="mine__card-head">
+                <StatusTag :status="row.status" />
+                <span class="mine__time">{{ formatDateTime(row.foundAt) }}</span>
+              </div>
+              <div class="mine__card-body">
+                <img v-if="itemPhoto(row)" :src="itemPhoto(row)" :alt="row.title" class="mine__thumb" />
+                <div v-else class="mine__thumb mine__thumb--placeholder">
+                  <ItemIllustration :category="row.category" :color="row.categoryColor" />
                 </div>
-                <div class="mine__card-body">
-                  <img v-if="row.images?.[0]" :src="row.images[0]" :alt="row.title" class="mine__thumb" />
-                  <div v-else class="mine__thumb mine__thumb--placeholder">
-                    <ItemIllustration :category="row.category" :color="row.categoryColor" />
-                  </div>
-                  <div class="mine__info">
-                    <h3>{{ row.title }}</h3>
-                    <p>{{ row.categoryName }} · {{ row.locationName }}</p>
-                    <p class="mine__desc">{{ row.description }}</p>
-                  </div>
+                <div class="mine__info">
+                  <h3>{{ row.title }}</h3>
+                  <p>{{ row.categoryName }} · {{ row.locationName }}</p>
+                  <p class="mine__desc">{{ row.description }}</p>
                 </div>
-                <div class="mine__card-foot">
-                  <span class="mine__hint">浏览 {{ row.views || 0 }} 次</span>
-                  <div class="mine__ops">
-                    <el-button text type="primary" @click="router.push(`/items/${row.id}`)">查看详情</el-button>
-                    <el-button
-                      v-if="['pending_review', 'available'].includes(row.status)"
-                      text
-                      type="danger"
-                      @click="withdraw(row)"
-                    >
-                      撤销发布
-                    </el-button>
-                  </div>
-                </div>
-              </template>
-
-              <template v-else-if="activeTab === 'claims'">
-                <div class="mine__card-head">
-                  <span class="claim-badge" :style="claimStyle(row.status)">{{ claimLabel(row.status) }}</span>
-                  <span class="mine__time">{{ formatDateTime(row.createdAt) }}</span>
-                </div>
-                <div class="mine__card-body">
-                  <div v-if="row.item?.images?.[0]" class="mine__thumb">
-                    <img :src="row.item.images[0]" :alt="row.item.title" />
-                  </div>
-                  <div v-else class="mine__thumb mine__thumb--placeholder">
-                    <ItemIllustration :category="row.item?.category" :color="row.item?.categoryColor" />
-                  </div>
-                  <div class="mine__info">
-                    <h3>{{ row.item?.title || '物品已移除' }}</h3>
-                    <p>我的核验特征：{{ row.evidence }}</p>
-                    <p class="mine__desc">{{ row.reason }}</p>
-                    <p v-if="row.reviewNote" class="mine__note">
-                      <el-icon><InfoFilled /></el-icon>{{ row.reviewNote }}
-                    </p>
-                  </div>
-                </div>
-                <div class="mine__card-foot">
-                  <span class="mine__hint">联系方式：{{ row.contact }}</span>
-                  <el-button v-if="row.item" text type="primary" @click="router.push(`/items/${row.item.id}`)">
-                    查看物品
+              </div>
+              <div class="mine__card-foot">
+                <span class="mine__hint">浏览 {{ row.views || 0 }} 次</span>
+                <div class="mine__ops">
+                  <el-button text type="primary" @click="router.push(`/items/${row.id}`)">查看详情</el-button>
+                  <el-button
+                    v-if="['pending_review', 'available'].includes(row.status)"
+                    text
+                    type="danger"
+                    @click="withdraw(row)"
+                  >
+                    撤销发布
                   </el-button>
                 </div>
-              </template>
+              </div>
+            </template>
 
-              <template v-else-if="activeTab === 'subscriptions'">
-                <div class="mine__card-head">
-                  <span class="sub-tag" :class="{ 'is-off': !row.enabled }">{{
-                    row.enabled ? '订阅中' : '已停用'
-                  }}</span>
-                  <span class="mine__time">{{ row.hitCount || 0 }} 次命中</span>
+            <template v-else-if="activeTab === 'claims'">
+              <div class="mine__card-head">
+                <span class="claim-badge" :style="claimStyle(row.status)">{{ claimLabel(row.status) }}</span>
+                <span class="mine__time">{{ formatDateTime(row.createdAt) }}</span>
+              </div>
+              <div class="mine__card-body">
+                <div v-if="itemPhoto(row.item)" class="mine__thumb">
+                  <img :src="itemPhoto(row.item)" :alt="row.item.title" />
                 </div>
-                <div class="mine__sub-body">
-                  <h3>“{{ row.rawText }}”</h3>
-                  <p class="mine__desc">{{ describeConditions(row.conditions, meta) }}</p>
-                  <p class="mine__time">创建于 {{ formatDate(row.createdAt) }}</p>
+                <div v-else class="mine__thumb mine__thumb--placeholder">
+                  <ItemIllustration :category="row.item?.category" :color="row.item?.categoryColor" />
                 </div>
-                <div class="mine__card-foot">
-                  <span class="mine__hint">新拾物命中时会发送站内提醒</span>
-                  <div class="mine__ops">
-                    <el-button text type="primary" @click="toggleSub(row)">
-                      {{ row.enabled ? '停用' : '启用' }}
-                    </el-button>
-                    <el-button text type="danger" @click="removeSub(row)">删除</el-button>
-                  </div>
+                <div class="mine__info">
+                  <h3>{{ row.item?.title || '物品已移除' }}</h3>
+                  <p>我的核验特征：{{ row.evidence }}</p>
+                  <p class="mine__desc">{{ row.reason }}</p>
+                  <p v-if="row.reviewNote" class="mine__note">
+                    <el-icon><InfoFilled /></el-icon>{{ row.reviewNote }}
+                  </p>
                 </div>
-              </template>
-            </article>
-          </div>
-        </template>
-      </section>
-    </div>
+              </div>
+              <div class="mine__card-foot">
+                <span class="mine__hint">联系方式：{{ row.contact }}</span>
+                <el-button v-if="row.item" text type="primary" @click="router.push(`/items/${row.item.id}`)">
+                  查看物品
+                </el-button>
+              </div>
+            </template>
+
+            <template v-else-if="activeTab === 'subscriptions'">
+              <div class="mine__card-head">
+                <span class="sub-tag" :class="{ 'is-off': !row.enabled }">{{ row.enabled ? '订阅中' : '已停用' }}</span>
+                <span class="mine__time">{{ row.hitCount || 0 }} 次命中</span>
+              </div>
+              <div class="mine__sub-body">
+                <h3>“{{ row.rawText }}”</h3>
+                <p class="mine__desc">{{ describeConditions(row.conditions, meta) }}</p>
+                <p class="mine__time">创建于 {{ formatDate(row.createdAt) }}</p>
+              </div>
+              <div class="mine__card-foot">
+                <span class="mine__hint">新拾物命中时会发送站内提醒</span>
+                <div class="mine__ops">
+                  <el-button text type="primary" @click="toggleSub(row)">
+                    {{ row.enabled ? '停用' : '启用' }}
+                  </el-button>
+                  <el-button text type="danger" @click="removeSub(row)">删除</el-button>
+                </div>
+              </div>
+            </template>
+          </article>
+        </div>
+      </template>
+    </section>
   </div>
 </template>
 
@@ -149,6 +178,7 @@ import { useMetaStore, useNotifyStore } from '@/stores'
 import { CLAIM_STATUS_MAP } from '@/constants'
 import { describeConditions } from '@/utils/queryParser'
 import { formatDate, formatDateTime } from '@/utils/format'
+import { itemPhoto } from '@/utils/itemImage'
 
 const route = useRoute()
 const router = useRouter()
@@ -197,6 +227,24 @@ const currentList = computed(() => {
 function switchTab(key) {
   activeTab.value = key
   router.replace({ query: { tab: key } })
+}
+
+async function loadAll() {
+  loading.value = true
+  try {
+    const [publishedRes, claimsRes, subscriptionsRes] = await Promise.all([
+      itemApi.mine(),
+      claimApi.mine(),
+      subscriptionApi.list(),
+    ])
+    published.value = publishedRes.list || []
+    claims.value = claimsRes.list || []
+    subscriptions.value = subscriptionsRes.list || []
+  } catch (e) {
+    ElMessage.error(e.message || '加载失败')
+  } finally {
+    loading.value = false
+  }
 }
 
 async function loadCurrent() {
@@ -276,7 +324,7 @@ watch(
 onMounted(async () => {
   await meta.load()
   if (auth.isLoggedIn) notify.load()
-  loadCurrent()
+  loadAll()
 })
 </script>
 
@@ -287,59 +335,136 @@ onMounted(async () => {
   padding-bottom: var(--space-16);
 }
 
-.mine__head {
-  margin-bottom: var(--space-6);
+.mine__profile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-color: var(--brand-100);
+  background: linear-gradient(135deg, #fff 0%, var(--brand-50) 100%);
+}
+
+.mine__profile::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 148, 47, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.mine__identity {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mine__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #fff;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(20, 32, 28, 0.16);
 }
 
 .mine__kicker {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 4px;
   color: var(--brand-600);
-  font-size: var(--text-sm);
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
-.mine__head h1 {
+.mine__profile h1 {
   margin: 0;
-  font-size: var(--text-2xl);
+  font-size: 26px;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .mine__sub {
-  margin: var(--space-2) 0 0;
+  margin: 4px 0 0;
   color: var(--ink-500);
+  font-size: var(--text-sm);
 }
 
-.mine__layout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: var(--space-6);
-  align-items: start;
+.mine__stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: 0;
+}
+
+.mine__stats div {
+  min-width: 84px;
+  padding: 0 var(--space-4);
+  border-left: 1px solid var(--line);
+  text-align: center;
+}
+
+.mine__stats div:first-child {
+  border-left: 0;
+}
+
+.mine__stats dt {
+  color: var(--ink-400);
+  font-size: 11px;
+}
+
+.mine__stats dd {
+  margin: 2px 0 0;
+  color: var(--brand-700);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.mine__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-5);
+  border-bottom: 1px solid var(--line);
 }
 
 .mine__tabs {
-  position: sticky;
-  top: calc(var(--header-h) + var(--space-6));
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mine__tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .mine__tab {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: 11px 12px;
+  gap: 6px;
+  flex: none;
+  padding: 10px 14px;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: 10px 10px 0 0;
   background: transparent;
   color: var(--ink-500);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   cursor: pointer;
   transition:
     background var(--duration-fast) var(--ease-out),
@@ -356,8 +481,29 @@ onMounted(async () => {
   font-weight: 700;
 }
 
+.mine__tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-500);
+}
+
+.mine__count {
+  margin: 0;
+  color: var(--ink-400);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.mine__count strong {
+  color: var(--ink-700);
+}
+
 .mine__badge {
-  margin-left: auto;
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
@@ -371,8 +517,21 @@ onMounted(async () => {
 }
 
 .mine__list {
+  position: relative;
   display: grid;
   gap: var(--space-4);
+  padding-left: 24px;
+}
+
+.mine__list::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--brand-200), var(--line) 70%, transparent);
 }
 
 .mine__skeleton {
@@ -381,7 +540,21 @@ onMounted(async () => {
 }
 
 .mine__card {
+  position: relative;
   padding: var(--space-5);
+}
+
+.mine__card::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: -24px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--brand-300);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--brand-50);
 }
 
 .mine__card-head {
@@ -513,25 +686,68 @@ onMounted(async () => {
 }
 
 @media (max-width: 820px) {
-  .mine__layout {
-    grid-template-columns: 1fr;
+  .mine__profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .mine__stats {
+    width: 100%;
+  }
+
+  .mine__stats div {
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--space-2);
+  }
+
+  .mine__stats dd {
+    font-size: 20px;
+  }
+
+  .mine__toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
   }
 
   .mine__tabs {
-    position: static;
-    flex-direction: row;
-    overflow-x: auto;
-    border-radius: var(--radius-md);
+    width: 100%;
   }
 
-  .mine__tab {
-    flex: none;
-    width: auto;
-    white-space: nowrap;
+  .mine__count {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .mine__identity {
+    align-items: flex-start;
   }
 
-  .mine__badge {
-    margin-left: 0;
+  .mine__avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 20px;
+  }
+
+  .mine__profile h1 {
+    font-size: 22px;
+  }
+
+  .mine__sub {
+    font-size: var(--text-xs);
+  }
+
+  .mine__list {
+    padding-left: 18px;
+  }
+
+  .mine__card::before {
+    left: -18px;
   }
 }
 </style>

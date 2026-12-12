@@ -14,6 +14,7 @@ const OUT_DIR = path.resolve('docs/screenshots')
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const MOBILE = { width: 390, height: 844, mobile: true }
 
 async function waitFor(fn, timeout = 20000, interval = 300) {
   const start = Date.now()
@@ -104,7 +105,7 @@ async function launchChrome(userDataDir) {
   return { child, version }
 }
 
-async function newPage(targetUrl) {
+async function newPage(targetUrl, viewport = {}) {
   const res = await fetch(`http://127.0.0.1:${PORT}/json/new?${encodeURIComponent(targetUrl)}`, { method: 'PUT' })
   const info = await res.json()
   const ws = new WebSocket(info.webSocketDebuggerUrl)
@@ -115,13 +116,17 @@ async function newPage(targetUrl) {
   const cdp = new CDP(ws)
   await cdp.send('Page.enable')
   await cdp.send('Runtime.enable')
+  const width = viewport.width || 1440
+  const height = viewport.height || 900
   await cdp.send('Emulation.setDeviceMetricsOverride', {
-    width: 1440,
-    height: 900,
+    width,
+    height,
     deviceScaleFactor: 1,
-    mobile: false,
+    mobile: Boolean(viewport.mobile),
+    screenWidth: width,
+    screenHeight: height,
   })
-  return { cdp, info }
+  return { cdp, info, width }
 }
 
 async function setSession(cdp, token, user) {
@@ -133,7 +138,7 @@ async function setSession(cdp, token, user) {
   await cdp.send('Runtime.evaluate', { expression, returnByValue: true })
 }
 
-async function goto(cdp, url, settle = 900) {
+async function goto(cdp, url, settle = 1400) {
   const loaded = cdp.once('Page.loadEventFired')
   await cdp.send('Page.navigate', { url })
   await Promise.race([loaded, sleep(15000)])
@@ -144,17 +149,53 @@ async function goto(cdp, url, settle = 900) {
   await sleep(settle)
 }
 
-async function shoot(cdp, file, maxHeight = 3200, viewport = false) {
+async function freezeAnimations(cdp) {
+  await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      if (document.getElementById('shot-freeze')) return true
+      const style = document.createElement('style')
+      style.id = 'shot-freeze'
+      style.textContent = '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}'
+      document.head.appendChild(style)
+      return true
+    })()`,
+    returnByValue: true,
+  })
+  await sleep(120)
+}
+
+async function primeLazyImages(cdp) {
+  await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      document.documentElement.style.scrollBehavior = 'auto'
+      document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager' })
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
+      return true
+    })()`,
+    returnByValue: true,
+  })
+  await sleep(900)
+  await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      document.documentElement.style.scrollBehavior = 'auto'
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return true
+    })()`,
+    returnByValue: true,
+  })
+  await sleep(400)
+}
+
+async function shoot(cdp, file, width, maxHeight = 3200, viewport = false) {
   if (viewport) {
     const result = await cdp.send('Page.captureScreenshot', { format: 'png' })
     const filePath = path.join(OUT_DIR, file)
     await writeFile(filePath, Buffer.from(result.data, 'base64'))
-    console.log(`✓ ${file}  1440×900（视口）`)
+    console.log(`✓ ${file}  ${width}×视口（视口）`)
     return
   }
   const metrics = await cdp.send('Page.getLayoutMetrics')
   const size = metrics.cssContentSize || metrics.contentSize
-  const width = 1440
   const height = Math.min(Math.ceil(size.height), maxHeight)
   const result = await cdp.send('Page.captureScreenshot', {
     format: 'png',
@@ -179,6 +220,10 @@ async function main() {
   const token = (id) => `mock-token-${id}`
 
   const shots = [
+    { file: '01-首页-桌面.png', path: '/', user: byId.u1, maxHeight: 3800 },
+    { file: '02-物品详情-桌面.png', path: '/items/LF20261210001', user: byId.u1 },
+    { file: '03-登录-桌面.png', path: '/login' },
+    { file: '04-首页-移动端.png', path: '/', user: byId.u1, device: MOBILE, viewport: true },
     { file: '05-发布拾得物-桌面.png', path: '/publish', user: byId.u1 },
     { file: '06-个人中心-桌面.png', path: '/mine', user: byId.u1, maxHeight: 1600 },
     { file: '07-后台工作台-桌面.png', path: '/admin', user: byId.u5 },
@@ -189,7 +234,7 @@ async function main() {
       file: '12-首页筛选-桌面.png',
       path: '/',
       user: byId.u1,
-      scrollY: 620,
+      scrollY: 720,
       viewport: true,
     },
     {
@@ -214,20 +259,33 @@ async function main() {
   const pages = []
   try {
     for (const shot of shots) {
-      const { cdp, info } = await newPage('about:blank')
+      const { cdp, info, width } = await newPage('about:blank', shot.device)
       pages.push({ cdp, info })
-      await goto(cdp, `${BASE}/login`, 300)
-      await setSession(cdp, token(shot.user.id), shot.user)
+      if (shot.user) {
+        await goto(cdp, `${BASE}/login`, 300)
+        await setSession(cdp, token(shot.user.id), shot.user)
+      } else {
+        await goto(cdp, `${BASE}/login`, 300)
+        await cdp.send('Runtime.evaluate', {
+          expression: 'localStorage.clear(); sessionStorage.clear(); "ok"',
+          returnByValue: true,
+        })
+      }
       await goto(cdp, `${BASE}${shot.path}`)
       if (shot.prepare) {
         await cdp.send('Runtime.evaluate', { expression: shot.prepare, returnByValue: true })
         await sleep(shot.waitAfter || 800)
       }
+      await primeLazyImages(cdp)
       if (shot.scrollY) {
-        await cdp.send('Runtime.evaluate', { expression: `window.scrollTo(0, ${shot.scrollY})` })
+        await cdp.send('Runtime.evaluate', {
+          expression: `(() => { document.documentElement.style.scrollBehavior='auto'; window.scrollTo({ top: ${shot.scrollY}, behavior: 'instant' }); return true })()`,
+          returnByValue: true,
+        })
         await sleep(500)
       }
-      await shoot(cdp, shot.file, shot.maxHeight, shot.viewport)
+      await freezeAnimations(cdp)
+      await shoot(cdp, shot.file, width, shot.maxHeight, shot.viewport)
       await fetch(`http://127.0.0.1:${PORT}/json/close/${info.id}`)
     }
   } finally {

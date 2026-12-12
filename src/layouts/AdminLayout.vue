@@ -2,7 +2,7 @@
   <div class="admin">
     <aside class="admin__sidebar">
       <router-link to="/" class="admin__brand" aria-label="返回前台首页">
-        <BrandMark />
+        <BrandMark tone="light" />
       </router-link>
 
       <nav class="admin__nav" aria-label="管理后台导航">

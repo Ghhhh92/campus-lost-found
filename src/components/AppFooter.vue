@@ -25,7 +25,7 @@
 
     <div class="container footer__bottom">
       <span>© 2026 拾光 · 校园失物招领</span>
-      <span>课程演示项目 · 页面人物与数据均为虚构</span>
+      <span>课程演示项目 · 页面人物、数据与图片均为虚构</span>
     </div>
   </footer>
 </template>

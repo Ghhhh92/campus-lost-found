@@ -11,8 +11,9 @@
           :key="link.to"
           :to="link.to"
           class="header__link"
-          :class="{ 'is-active': isActive(link) }"
+          :class="{ 'is-active': isActive(link), 'header__link--cta': link.match === 'publish' }"
         >
+          <el-icon v-if="link.match === 'publish'" :size="14"><Plus /></el-icon>
           {{ link.label }}
         </router-link>
       </nav>
@@ -124,6 +125,9 @@ onMounted(() => {
 
 .header__link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-size: var(--text-base);
@@ -153,6 +157,29 @@ onMounted(() => {
   height: 2px;
   border-radius: 2px;
   background: var(--brand-500);
+}
+
+.header__link--cta {
+  margin-left: 4px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-600);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(22, 107, 87, 0.16);
+}
+
+.header__link--cta:hover {
+  background: var(--brand-700);
+  color: #fff;
+}
+
+.header__link--cta.is-active {
+  color: #fff;
+}
+
+.header__link--cta.is-active::after {
+  display: none;
 }
 
 .header__actions {

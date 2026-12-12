@@ -33,6 +33,20 @@
         </ul>
       </div>
 
+      <div class="login__a3" aria-hidden="true">
+        <div class="login__a3-head">
+          <span>一句话找失物</span>
+          <em>A3 解析</em>
+        </div>
+        <p class="login__a3-query">“昨天下午在二教丢了深色耳机”</p>
+        <div class="login__a3-tags">
+          <span>时间 · 昨天</span>
+          <span>地点 · 二教</span>
+          <span>物品 · 耳机</span>
+        </div>
+        <p class="login__a3-result"><i></i>匹配到 3 条拾物记录</p>
+      </div>
+
       <blockquote class="login__quote">
         “上周三丢的校园卡，第二天就在二教服务台找到了。登记信息比在群里刷屏靠谱。”
         <cite>—— 2024 级 软件工程系 陈同学</cite>
@@ -224,6 +238,79 @@ async function submit() {
   color: var(--ink-500);
 }
 
+.login__a3 {
+  max-width: 430px;
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 14px 34px rgba(15, 45, 38, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.login__a3-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--brand-700);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.login__a3-head em {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-600);
+  color: #fff;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.06em;
+}
+
+.login__a3-query {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-800);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.login__a3-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+
+.login__a3-tags span {
+  padding: 2px 8px;
+  border: 1px solid var(--brand-100);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--brand-700);
+  font-size: 10px;
+}
+
+.login__a3-result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--space-3) 0 0;
+  color: var(--brand-700);
+  font-size: 11px;
+}
+
+.login__a3-result i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-500);
+  box-shadow: 0 0 0 3px rgba(22, 107, 87, 0.12);
+}
+
 .login__quote {
   margin-top: auto;
   padding: var(--space-5);
@@ -396,6 +483,7 @@ async function submit() {
   }
 
   .login__points,
+  .login__a3,
   .login__quote {
     display: none;
   }

@@ -80,6 +80,22 @@ function isActive(item) {
     font-weight: 700;
   }
 
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--brand-600);
+    transform: translateX(-50%);
+  }
+
+  .tabbar__item.is-active :deep(.el-icon) {
+    transform: translateY(-1px);
+  }
+
   .tabbar__badge {
     position: absolute;
     top: 6px;

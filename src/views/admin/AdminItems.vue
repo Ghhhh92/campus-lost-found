@@ -46,7 +46,7 @@
         <el-table-column label="物品" min-width="220">
           <template #default="{ row }">
             <div class="item-cell">
-              <img v-if="row.images?.[0]" :src="row.images[0]" :alt="row.title" />
+              <img v-if="itemPhoto(row)" :src="itemPhoto(row)" :alt="row.title" />
               <ItemIllustration v-else class="item-cell__art" :category="row.category" :color="row.categoryColor" />
               <div>
                 <strong>{{ row.title }}</strong>
@@ -86,14 +86,24 @@
     <el-drawer v-model="drawer" :size="drawerSize" title="物品信息" destroy-on-close>
       <div v-if="current" class="review">
         <div class="review__media">
-          <img v-if="current.images?.[0]" :src="current.images[0]" :alt="current.title" />
+          <img v-if="itemPhoto(current)" :src="itemPhoto(current)" :alt="current.title" />
           <ItemIllustration v-else :category="current.category" :color="current.categoryColor" />
-          <StatusTag :status="current.status" class="review__status" />
         </div>
 
-        <h2 class="review__title">{{ current.title }}</h2>
-        <p class="review__sub">
-          {{ current.categoryName }} · {{ current.locationName }} · {{ formatDateTime(current.foundAt) }}
+        <div class="review__summary">
+          <div>
+            <p class="review__kicker">REVIEW RECORD · {{ current.id }}</p>
+            <h2 class="review__title">{{ current.title }}</h2>
+            <p class="review__sub">
+              {{ current.categoryName }} · {{ current.locationName }} · {{ formatDateTime(current.foundAt) }}
+            </p>
+          </div>
+          <StatusTag :status="current.status" />
+        </div>
+
+        <p v-if="current.status === 'pending_review'" class="review__alert">
+          <el-icon><Warning /></el-icon>
+          请重点核对公开描述与核验特征是否一致，通过后信息会立即公开。
         </p>
 
         <dl class="review__facts">
@@ -168,6 +178,7 @@ import ItemIllustration from '@/components/ItemIllustration.vue'
 import { itemApi } from '@/api'
 import { useMetaStore } from '@/stores'
 import { formatDateTime } from '@/utils/format'
+import { itemPhoto } from '@/utils/itemImage'
 
 const meta = useMetaStore()
 
@@ -391,10 +402,40 @@ onMounted(async () => {
   left: var(--space-3);
 }
 
+.review__summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.review__kicker {
+  margin: 0 0 4px;
+  color: var(--brand-600);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
 .review__title {
-  margin: var(--space-4) 0 0;
+  margin: 0;
   font-size: var(--text-lg);
   font-weight: 800;
+}
+
+.review__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-100);
+  border-radius: var(--radius-md);
+  background: var(--accent-50);
+  color: #8a5a12;
+  font-size: var(--text-xs);
+  line-height: 1.7;
 }
 
 .review__sub {
@@ -469,10 +510,16 @@ onMounted(async () => {
 }
 
 .review__actions {
-  margin-top: var(--space-6);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   gap: var(--space-3);
   flex-wrap: wrap;
+  margin-top: var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 
 @media (max-width: 700px) {

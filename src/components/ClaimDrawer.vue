@@ -11,7 +11,7 @@
       <div class="claim-drawer__item">
         <p class="claim-drawer__item-label">认领物品</p>
         <div class="claim-drawer__item-card">
-          <img v-if="item.images?.[0]" :src="item.images[0]" :alt="item.title" />
+          <img v-if="itemPhoto(item)" :src="itemPhoto(item)" :alt="item.title" />
           <ItemIllustration v-else :category="item.category" :color="item.categoryColor" />
           <div>
             <strong>{{ item.title }}</strong>
@@ -80,6 +80,7 @@ import { ElMessage } from 'element-plus'
 import ItemIllustration from '@/components/ItemIllustration.vue'
 import { claimApi } from '@/api'
 import { formatDateTime } from '@/utils/format'
+import { itemPhoto } from '@/utils/itemImage'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },

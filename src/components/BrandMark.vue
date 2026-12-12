@@ -1,10 +1,11 @@
 <template>
-  <span class="brand" :class="{ 'brand--compact': compact }">
+  <span class="brand" :class="{ 'brand--compact': compact, 'brand--light': tone === 'light' }">
     <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
       <rect width="40" height="40" rx="12" fill="currentColor" />
-      <circle cx="17.6" cy="17.6" r="6.8" fill="none" stroke="#fff" stroke-width="2.4" />
-      <path d="M22.6 22.6 29 29" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M17.6 12.4a5.2 5.2 0 0 1 5.2 5.2" stroke="#e8ae52" stroke-width="2" stroke-linecap="round" />
+      <circle cx="18" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2.5" />
+      <circle cx="18" cy="18" r="2.4" fill="#e8ae52" />
+      <path d="M23.2 23.2 29.2 29.2" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M28.4 9.4v3.4M26.7 11.1h3.4" stroke="#f0c274" stroke-width="1.4" stroke-linecap="round" />
     </svg>
     <span v-if="!compact" class="brand__text">
       <strong>拾光</strong>
@@ -16,6 +17,7 @@
 <script setup>
 defineProps({
   compact: { type: Boolean, default: false },
+  tone: { type: String, default: 'dark' },
 })
 </script>
 
@@ -58,5 +60,13 @@ defineProps({
 .brand--compact .brand__mark {
   width: 32px;
   height: 32px;
+}
+
+.brand--light .brand__text strong {
+  color: #fff;
+}
+
+.brand--light .brand__text em {
+  color: rgba(255, 255, 255, 0.52);
 }
 </style>
