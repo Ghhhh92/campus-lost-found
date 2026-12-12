@@ -293,6 +293,15 @@ function updateItem(ctx) {
     if (!isOwner || action !== 'withdraw') throw new ApiError(403, '没有该操作的权限')
     item.status = 'removed'
     item.updatedAt = nowISO()
+    // 撤销发布时连带关闭进行中的认领，避免后台留下“物品已下架、申请仍待审”的孤儿记录
+    db.claims
+      .filter((c) => c.itemId === item.id && ['pending', 'need_more'].includes(c.status))
+      .forEach((c) => {
+        c.status = 'rejected'
+        c.reviewedAt = nowISO()
+        c.reviewNote = '发布者已撤销该信息，申请自动关闭'
+        notify(c.applicantId, 'claim', '认领申请已关闭', `「${item.title}」已被发布者撤销，申请自动关闭。`, item.id)
+      })
     persist()
     return decorate(item, user)
   }

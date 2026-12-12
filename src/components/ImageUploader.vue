@@ -41,9 +41,9 @@ import { ElMessage } from 'element-plus'
 
 const props = defineProps({
   modelValue: { type: Array, default: () => [] },
-  max: { type: Number, default: 3 },
+  max: { type: Number, default: 2 },
   maxEdge: { type: Number, default: 1200 },
-  maxSize: { type: Number, default: 500 },
+  maxSize: { type: Number, default: 180 },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -104,6 +104,13 @@ function loadImage(src) {
   })
 }
 
+/** base64 字符串换算成实际字节数，避免拿字符长度当体积比较 */
+function dataUrlBytes(dataUrl) {
+  const base64 = String(dataUrl).split(',')[1] || ''
+  const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0
+  return Math.floor((base64.length * 3) / 4) - padding
+}
+
 async function compress(file) {
   const src = await readFile(file)
   const img = await loadImage(src)
@@ -124,12 +131,12 @@ async function compress(file) {
   let quality = 0.88
   let out = canvas.toDataURL('image/jpeg', quality)
 
-  while (out.length > targetBytes && quality > 0.35) {
+  while (dataUrlBytes(out) > targetBytes && quality > 0.35) {
     quality -= 0.12
     out = canvas.toDataURL('image/jpeg', quality)
   }
 
-  if (out.length > targetBytes * 1.4) {
+  if (dataUrlBytes(out) > targetBytes * 1.4) {
     throw new Error('图片压缩后仍过大')
   }
   return out

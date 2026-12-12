@@ -75,7 +75,7 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import ItemIllustration from '@/components/ItemIllustration.vue'
 import { claimApi } from '@/api'
@@ -93,12 +93,19 @@ const auth = useAuthStore()
 const formRef = ref(null)
 const submitting = ref(false)
 
-const drawerSize = computed(() => (window.innerWidth < 560 ? '100%' : '480px'))
+const viewportWidth = ref(window.innerWidth)
+const syncViewport = () => {
+  viewportWidth.value = window.innerWidth
+}
+onMounted(() => window.addEventListener('resize', syncViewport))
+onUnmounted(() => window.removeEventListener('resize', syncViewport))
+
+const drawerSize = computed(() => (viewportWidth.value < 560 ? '100%' : '480px'))
 
 const form = reactive({
   reason: '',
   evidence: '',
-  contact: auth.user?.phone || '',
+  contact: '',
 })
 
 const rules = {
@@ -119,7 +126,7 @@ watch(
     if (open) {
       form.reason = ''
       form.evidence = ''
-      form.contact = auth.user?.phone || ''
+      form.contact = ''
       formRef.value?.clearValidate()
     }
   }
