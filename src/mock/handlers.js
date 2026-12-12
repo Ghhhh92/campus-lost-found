@@ -144,6 +144,10 @@ function listItems(ctx) {
     }
   }
 
+  if (isAdminScope && query.status && query.status !== 'all') {
+    list = list.filter((i) => i.status === query.status)
+  }
+
   if (query.category && query.category !== 'all') {
     list = list.filter((i) => i.category === query.category)
   }
@@ -289,6 +293,15 @@ function updateItem(ctx) {
     if (!isOwner || action !== 'withdraw') throw new ApiError(403, '没有该操作的权限')
     item.status = 'removed'
     item.updatedAt = nowISO()
+    // 撤销发布时连带关闭进行中的认领，避免后台留下“物品已下架、申请仍待审”的孤儿记录
+    db.claims
+      .filter((c) => c.itemId === item.id && ['pending', 'need_more'].includes(c.status))
+      .forEach((c) => {
+        c.status = 'rejected'
+        c.reviewedAt = nowISO()
+        c.reviewNote = '发布者已撤销该信息，申请自动关闭'
+        notify(c.applicantId, 'claim', '认领申请已关闭', `「${item.title}」已被发布者撤销，申请自动关闭。`, item.id)
+      })
     persist()
     return decorate(item, user)
   }
@@ -583,6 +596,98 @@ function toggleSubscription(ctx) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 字典维护                                                            */
+/* ------------------------------------------------------------------ */
+
+function listDictionaryCategories(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  return { list: db.categories.map((c) => ({ ...c, itemCount: db.items.filter((i) => i.category === c.id).length })) }
+}
+
+function createDictionaryCategory(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const { name, color } = ctx.body
+  if (!name || !String(name).trim()) throw new ApiError(400, '请填写分类名称')
+  const id = nextSeq('c', db.categories)
+  const category = { id, name: String(name).trim(), en: '', color: color || '#6b7a75' }
+  db.categories.push(category)
+  persist()
+  return category
+}
+
+function updateDictionaryCategory(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const category = db.categories.find((c) => c.id === ctx.params.id)
+  if (!category) throw new ApiError(404, '分类不存在')
+  const { name, color } = ctx.body
+  if (name !== undefined) category.name = String(name).trim()
+  if (color !== undefined) category.color = color
+  persist()
+  return category
+}
+
+function deleteDictionaryCategory(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const category = db.categories.find((c) => c.id === ctx.params.id)
+  if (!category) throw new ApiError(404, '分类不存在')
+  if (db.items.some((i) => i.category === category.id)) throw new ApiError(409, '该分类下仍有物品，不能删除')
+  db.categories = db.categories.filter((c) => c.id !== category.id)
+  persist()
+  return { ok: true }
+}
+
+function listDictionaryLocations(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  return { list: db.locations.map((l) => ({ ...l, itemCount: db.items.filter((i) => i.locationId === l.id).length })) }
+}
+
+function createDictionaryLocation(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const { name, short, aliases = [] } = ctx.body
+  if (!name || !String(name).trim()) throw new ApiError(400, '请填写地点名称')
+  const id = nextSeq('loc', db.locations)
+  const location = {
+    id,
+    name: String(name).trim(),
+    short: String(short || name).trim().slice(0, 8),
+    aliases: (Array.isArray(aliases) ? aliases : [aliases]).filter(Boolean),
+  }
+  db.locations.push(location)
+  persist()
+  return location
+}
+
+function updateDictionaryLocation(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const location = db.locations.find((l) => l.id === ctx.params.id)
+  if (!location) throw new ApiError(404, '地点不存在')
+  const { name, short, aliases } = ctx.body
+  if (name !== undefined) location.name = String(name).trim()
+  if (short !== undefined) location.short = String(short).trim()
+  if (aliases !== undefined) location.aliases = (Array.isArray(aliases) ? aliases : [aliases]).filter(Boolean)
+  persist()
+  return location
+}
+
+function deleteDictionaryLocation(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const location = db.locations.find((l) => l.id === ctx.params.id)
+  if (!location) throw new ApiError(404, '地点不存在')
+  if (db.items.some((i) => i.locationId === location.id)) throw new ApiError(409, '该地点下仍有物品，不能删除')
+  db.locations = db.locations.filter((l) => l.id !== location.id)
+  persist()
+  return { ok: true }
+}
+
+/* ------------------------------------------------------------------ */
 /* 管理概览与系统                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -661,6 +766,14 @@ const routes = [
   ['POST', /^\/subscriptions$/, createSubscription],
   ['PATCH', /^\/subscriptions\/([^/]+)\/toggle$/, toggleSubscription, ['id']],
   ['DELETE', /^\/subscriptions\/([^/]+)$/, deleteSubscription, ['id']],
+  ['GET', /^\/dictionary\/categories$/, listDictionaryCategories],
+  ['POST', /^\/dictionary\/categories$/, createDictionaryCategory],
+  ['PATCH', /^\/dictionary\/categories\/([^/]+)$/, updateDictionaryCategory, ['id']],
+  ['DELETE', /^\/dictionary\/categories\/([^/]+)$/, deleteDictionaryCategory, ['id']],
+  ['GET', /^\/dictionary\/locations$/, listDictionaryLocations],
+  ['POST', /^\/dictionary\/locations$/, createDictionaryLocation],
+  ['PATCH', /^\/dictionary\/locations\/([^/]+)$/, updateDictionaryLocation, ['id']],
+  ['DELETE', /^\/dictionary\/locations\/([^/]+)$/, deleteDictionaryLocation, ['id']],
   ['GET', /^\/admin\/overview$/, overview],
   ['POST', /^\/system\/reset$/, reset],
 ]
