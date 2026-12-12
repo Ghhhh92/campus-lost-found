@@ -13,10 +13,28 @@ const meta = { locations: db.locations, categories: db.categories }
 const now = new Date('2026-12-11T09:00:00+08:00')
 
 const cases = [
-  ['昨天下午在二教丢了深色耳机', { dateFrom: '2026-12-10', locationId: 'bld2', categories: ['electronics'], colors: ['黑色', '深蓝色', '深灰色', '墨绿色'], keywords: ['耳机'] }],
-  ['今天上午在图书馆丢了校园卡', { dateFrom: '2026-12-11', locationId: 'lib', categories: ['card'], keywords: ['校园卡'] }],
-  ['12月8日晚上体育馆丢了一串钥匙', { dateFrom: '2026-12-08', locationId: 'gym', categories: ['keys'], keywords: ['钥匙'] }],
-  ['前天中午在一食堂丢了雨伞', { dateFrom: '2026-12-09', locationId: 'canteen', categories: ['umbrella'], keywords: ['雨伞'] }],
+  [
+    '昨天下午在二教丢了深色耳机',
+    {
+      dateFrom: '2026-12-10',
+      locationId: 'bld2',
+      categories: ['electronics'],
+      colors: ['黑色', '深蓝色', '深灰色', '墨绿色'],
+      keywords: ['耳机'],
+    },
+  ],
+  [
+    '今天上午在图书馆丢了校园卡',
+    { dateFrom: '2026-12-11', locationId: 'lib', categories: ['card'], keywords: ['校园卡'] },
+  ],
+  [
+    '12月8日晚上体育馆丢了一串钥匙',
+    { dateFrom: '2026-12-08', locationId: 'gym', categories: ['keys'], keywords: ['钥匙'] },
+  ],
+  [
+    '前天中午在一食堂丢了雨伞',
+    { dateFrom: '2026-12-09', locationId: 'canteen', categories: ['umbrella'], keywords: ['雨伞'] },
+  ],
 ]
 
 let failed = 0

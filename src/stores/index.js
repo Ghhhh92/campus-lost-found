@@ -25,12 +25,8 @@ export const useMetaStore = defineStore('meta', () => {
     }
   }
 
-  const categoryMap = computed(() =>
-    Object.fromEntries(categories.value.map((c) => [c.id, c]))
-  )
-  const locationMap = computed(() =>
-    Object.fromEntries(locations.value.map((l) => [l.id, l]))
-  )
+  const categoryMap = computed(() => Object.fromEntries(categories.value.map((c) => [c.id, c])))
+  const locationMap = computed(() => Object.fromEntries(locations.value.map((l) => [l.id, l])))
 
   return {
     categories,

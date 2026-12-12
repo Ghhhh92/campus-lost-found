@@ -2,14 +2,7 @@
   <article class="item-card card card--hover" :style="{ '--delay': `${Math.min(index, 8) * 40}ms` }">
     <router-link :to="`/items/${item.id}`" class="item-card__link" :aria-label="`查看 ${item.title} 的详情`">
       <div class="item-card__media">
-        <img
-          v-if="cover"
-          :src="cover"
-          :alt="item.title"
-          class="item-card__img"
-          loading="lazy"
-          decoding="async"
-        />
+        <img v-if="cover" :src="cover" :alt="item.title" class="item-card__img" loading="lazy" decoding="async" />
         <ItemIllustration v-else :category="item.category" :color="item.categoryColor" />
         <div class="item-card__status">
           <StatusTag :status="item.status" size="sm" />

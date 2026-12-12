@@ -45,3 +45,14 @@ export const adminApi = {
   overview: () => request.get('/admin/overview'),
   reset: () => request.post('/system/reset'),
 }
+
+export const dictionaryApi = {
+  categories: () => request.get('/dictionary/categories'),
+  createCategory: (data) => request.post('/dictionary/categories', data),
+  updateCategory: (id, data) => request.patch(`/dictionary/categories/${id}`, data),
+  removeCategory: (id) => request.delete(`/dictionary/categories/${id}`),
+  locations: () => request.get('/dictionary/locations'),
+  createLocation: (data) => request.post('/dictionary/locations', data),
+  updateLocation: (id, data) => request.patch(`/dictionary/locations/${id}`, data),
+  removeLocation: (id) => request.delete(`/dictionary/locations/${id}`),
+}

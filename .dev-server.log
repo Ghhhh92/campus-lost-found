@@ -1,0 +1,17 @@
+
+> campus-lost-found@0.1.0 dev
+> vite --port 5173 --strictPort
+
+[31merror when starting dev server:
+  Plugin: [35mvite:command-lock[31m
+  Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 40824).
+  Pass --bypass-lock to bypass this check.
+      at scanCommandLocks (file:///D:/program111/web%E5%A4%A7%E4%BD%9C%E4%B8%9A/campus-lost-found/node_modules/vite/dist/node/cli.js:741:9)
+      at async Object.publish (file:///D:/program111/web%E5%A4%A7%E4%BD%9C%E4%B8%9A/campus-lost-found/node_modules/vite/dist/node/cli.js:808:4)
+      at async BasicMinimalPluginContext.configureServer (file:///D:/program111/web%E5%A4%A7%E4%BD%9C%E4%B8%9A/campus-lost-found/node_modules/vite/dist/node/cli.js:852:3)
+      at async applyMiddlewares (file:///D:/program111/web%E5%A4%A7%E4%BD%9C%E4%B8%9A/campus-lost-found/node_modules/vite/dist/node/chunks/node.js:26114:84)
+      at async _createServer (file:///D:/program111/web%E5%A4%A7%E4%BD%9C%E4%B8%9A/campus-lost-found/node_modules/vite/dist/node/chunks/node.js:26026:3)
+      at async CAC.<anonymous> (file:///D:/program111/web%E5%A4%A7%E4%BD%9C%E4%B8%9A/campus-lost-found/node_modules/vite/dist/node/cli.js:965:18) {
+    plugin: 'vite:command-lock',
+    hook: 'configureServer'
+  }[39m

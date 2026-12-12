@@ -61,67 +61,37 @@
       "id": "bld2",
       "name": "第二教学楼",
       "short": "二教",
-      "aliases": [
-        "二教",
-        "二教学楼",
-        "教二",
-        "第二教学楼"
-      ]
+      "aliases": ["二教", "二教学楼", "教二", "第二教学楼"]
     },
     {
       "id": "lib",
       "name": "图书馆",
       "short": "图书馆",
-      "aliases": [
-        "图书馆",
-        "图书楼",
-        "图书馆一楼",
-        "图书馆三楼"
-      ]
+      "aliases": ["图书馆", "图书楼", "图书馆一楼", "图书馆三楼"]
     },
     {
       "id": "canteen",
       "name": "第一食堂",
       "short": "一食堂",
-      "aliases": [
-        "一食堂",
-        "食堂",
-        "第一食堂",
-        "饭堂"
-      ]
+      "aliases": ["一食堂", "食堂", "第一食堂", "饭堂"]
     },
     {
       "id": "gym",
       "name": "体育馆",
       "short": "体育馆",
-      "aliases": [
-        "体育馆",
-        "球场",
-        "羽毛球馆",
-        "健身房"
-      ]
+      "aliases": ["体育馆", "球场", "羽毛球馆", "健身房"]
     },
     {
       "id": "lab",
       "name": "实验楼",
       "short": "实验楼",
-      "aliases": [
-        "实验楼",
-        "实验室",
-        "机房",
-        "计算中心"
-      ]
+      "aliases": ["实验楼", "实验室", "机房", "计算中心"]
     },
     {
       "id": "dorm",
       "name": "东区宿舍",
       "short": "东区宿舍",
-      "aliases": [
-        "东区宿舍",
-        "宿舍",
-        "东区",
-        "寝室"
-      ]
+      "aliases": ["东区宿舍", "宿舍", "东区", "寝室"]
     }
   ],
   "users": [
@@ -190,11 +160,7 @@
       "locationId": "bld2",
       "foundAt": "2026-12-10T15:40:00+08:00",
       "description": "下午巡楼时在 302 教室最后一排靠窗座位捡到，装在灰色充电盒里，盒盖有一张卡通贴纸。已放至二教一楼服务台，工作日 8:30—20:30 可领取。",
-      "publicFeatures": [
-        "黑色入耳式",
-        "灰色充电盒",
-        "盒盖有贴纸"
-      ],
+      "publicFeatures": ["黑色入耳式", "灰色充电盒", "盒盖有贴纸"],
       "secretFeature": "充电盒背面贴了一只蓝色小鲸鱼贴纸，右耳外壳有一道浅划痕",
       "storage": "第二教学楼一楼服务台 A-02 号柜",
       "status": "available",
@@ -210,11 +176,7 @@
       "locationId": "bld2",
       "foundAt": "2026-12-10T14:05:00+08:00",
       "description": "二教 302 教室讲台旁拾获，黑色有线耳机，3.5mm 圆孔插头，线材有使用痕迹。",
-      "publicFeatures": [
-        "黑色",
-        "有线",
-        "3.5mm 接口"
-      ],
+      "publicFeatures": ["黑色", "有线", "3.5mm 接口"],
       "secretFeature": "线材靠近插头处缠了一圈白色绝缘胶带",
       "storage": "第二教学楼一楼服务台 A-03 号柜",
       "status": "claiming",
@@ -230,11 +192,7 @@
       "locationId": "lib",
       "foundAt": "2026-12-09T09:20:00+08:00",
       "description": "图书馆三楼自习区桌面遗落，只有右耳一只，无充电盒。请描述耳机上的细节特征后认领。",
-      "publicFeatures": [
-        "白色",
-        "单只右耳",
-        "无充电盒"
-      ],
+      "publicFeatures": ["白色", "单只右耳", "无充电盒"],
       "secretFeature": "耳机柄内侧刻有姓名缩写 \"W.Y.T\"",
       "storage": "图书馆一楼服务台 B-11 号柜",
       "status": "claiming",
@@ -250,11 +208,7 @@
       "locationId": "bld2",
       "foundAt": "2026-12-08T10:15:00+08:00",
       "description": "二教二层自习区窗台拾获，杯身有轻微使用痕迹，杯底有防滑垫。",
-      "publicFeatures": [
-        "深蓝色",
-        "500ml",
-        "直饮杯盖"
-      ],
+      "publicFeatures": ["深蓝色", "500ml", "直饮杯盖"],
       "secretFeature": "杯盖内侧贴有一张写有 \"考研加油\" 的黄色便签",
       "storage": "第二教学楼一楼服务台 A-05 号柜",
       "status": "available",
@@ -270,10 +224,7 @@
       "locationId": "canteen",
       "foundAt": "2026-12-08T12:30:00+08:00",
       "description": "食堂二楼靠窗餐桌拾获，卡面姓名部分已做遮挡处理，已由本人领取。",
-      "publicFeatures": [
-        "蓝色卡面",
-        "2024 级本科生"
-      ],
+      "publicFeatures": ["蓝色卡面", "2024 级本科生"],
       "secretFeature": "卡号后四位 2041",
       "storage": "第一食堂服务台",
       "status": "returned",
@@ -289,10 +240,7 @@
       "locationId": "dorm",
       "foundAt": "2026-12-07T19:05:00+08:00",
       "description": "东区 6 号楼门厅地面拾到，三把钥匙，带一个棕色小熊挂件。",
-      "publicFeatures": [
-        "三把钥匙",
-        "棕色小熊挂件"
-      ],
+      "publicFeatures": ["三把钥匙", "棕色小熊挂件"],
       "secretFeature": "其中一把钥匙柄上缠了红色胶带",
       "storage": "东区宿舍管理室",
       "status": "claiming",
@@ -308,11 +256,7 @@
       "locationId": "lib",
       "foundAt": "2026-12-06T16:40:00+08:00",
       "description": "图书馆三楼自习区遗落，书内有大量荧光笔笔记，扉页已做遮挡。",
-      "publicFeatures": [
-        "米色封面",
-        "书脊有磨损",
-        "内有笔记"
-      ],
+      "publicFeatures": ["米色封面", "书脊有磨损", "内有笔记"],
       "secretFeature": "第 128 页夹着一张蓝色便利贴，写着 \"洛必达法则再练 10 题\"",
       "storage": "图书馆一楼服务台 B-03 号柜",
       "status": "available",
@@ -328,11 +272,7 @@
       "locationId": "lab",
       "foundAt": "2026-12-05T18:10:00+08:00",
       "description": "实验楼一楼门厅伞架遗留，自动伞，伞柄有磕碰痕迹。",
-      "publicFeatures": [
-        "黑色",
-        "自动折叠",
-        "伞柄有磕碰"
-      ],
+      "publicFeatures": ["黑色", "自动折叠", "伞柄有磕碰"],
       "secretFeature": "伞骨内侧用记号笔写了一个 \"林\" 字",
       "storage": "实验楼一楼值班室",
       "status": "available",
@@ -348,11 +288,7 @@
       "locationId": "gym",
       "foundAt": "2026-12-04T20:25:00+08:00",
       "description": "体育馆看台拾获，L 码，无明显品牌标识，洗后有轻微起球。",
-      "publicFeatures": [
-        "灰色",
-        "L 码",
-        "连帽"
-      ],
+      "publicFeatures": ["灰色", "L 码", "连帽"],
       "secretFeature": "左袖口内侧缝有一块姓名布标",
       "storage": "体育馆器材室",
       "status": "available",
@@ -368,11 +304,7 @@
       "locationId": "gym",
       "foundAt": "2026-12-03T17:50:00+08:00",
       "description": "羽毛球馆 3 号场拾获，已确认归还。",
-      "publicFeatures": [
-        "李宁牌",
-        "黑色手胶",
-        "拍套为深蓝色"
-      ],
+      "publicFeatures": ["李宁牌", "黑色手胶", "拍套为深蓝色"],
       "secretFeature": "拍杆底部刻有 \"WYT\" 三个字母",
       "storage": "体育馆器材室",
       "status": "returned",
@@ -388,10 +320,7 @@
       "locationId": "bld2",
       "foundAt": "2026-12-10T18:10:00+08:00",
       "description": "二教一楼大厅长椅拾获，黑色全框，镜片较厚，配深灰色镜盒。",
-      "publicFeatures": [
-        "黑色全框",
-        "深灰色镜盒"
-      ],
+      "publicFeatures": ["黑色全框", "深灰色镜盒"],
       "secretFeature": "左镜腿内侧有白色划痕，镜盒里有一块浅蓝色眼镜布",
       "storage": "第二教学楼一楼服务台 A-07 号柜",
       "status": "available",
@@ -407,10 +336,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-25T19:38:00+08:00",
       "description": "在图书馆借阅区拾到，外观米色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "米色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["米色", "带收纳套"],
       "secretFeature": "背面有卡通贴纸",
       "storage": "图书馆管理室待领区",
       "status": "available",
@@ -426,10 +352,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-22T14:52:00+08:00",
       "description": "在实验楼电梯口拾到，外观墨绿色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "墨绿色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["墨绿色", "有使用痕迹"],
       "secretFeature": "内侧贴有姓名贴",
       "storage": "实验楼服务台待领区",
       "status": "available",
@@ -445,10 +368,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-21T16:43:00+08:00",
       "description": "在图书馆存包柜旁拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["银色", "无明显标识"],
       "secretFeature": "刻有姓名缩写",
       "storage": "图书馆服务台待领区",
       "status": "available",
@@ -464,10 +384,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-23T12:53:00+08:00",
       "description": "在实验楼一楼门厅拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["银色", "带收纳套"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼服务台待领区",
       "status": "available",
@@ -483,10 +400,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-23T20:12:00+08:00",
       "description": "在图书馆三楼自习区拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "棕色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["棕色", "有使用痕迹"],
       "secretFeature": "挂件上系了红绳",
       "storage": "图书馆服务台待领区",
       "status": "available",
@@ -502,10 +416,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-24T08:40:00+08:00",
       "description": "在实验楼一楼门厅拾到，外观墨绿色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "墨绿色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["墨绿色", "带收纳套"],
       "secretFeature": "有轻微划痕",
       "storage": "实验楼服务台待领区",
       "status": "available",
@@ -521,10 +432,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-20T12:53:00+08:00",
       "description": "在图书馆二层靠窗座位拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "棕色",
-        "外观完好"
-      ],
+      "publicFeatures": ["棕色", "外观完好"],
       "secretFeature": "挂件上系了红绳",
       "storage": "图书馆值班室待领区",
       "status": "available",
@@ -540,10 +448,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-30T12:22:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观黑色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "黑色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["黑色", "无明显标识"],
       "secretFeature": "刻有姓名缩写",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -559,10 +464,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-23T10:49:00+08:00",
       "description": "在图书馆二层靠窗座位拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "深蓝色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["深蓝色", "有使用痕迹"],
       "secretFeature": "有轻微划痕",
       "storage": "图书馆服务台待领区",
       "status": "available",
@@ -578,10 +480,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-17T11:32:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "棕色",
-        "外观完好"
-      ],
+      "publicFeatures": ["棕色", "外观完好"],
       "secretFeature": "内侧贴有姓名贴",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -597,10 +496,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-17T20:46:00+08:00",
       "description": "在图书馆二层靠窗座位拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "灰色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["灰色", "有使用痕迹"],
       "secretFeature": "背面有卡通贴纸",
       "storage": "图书馆管理室待领区",
       "status": "available",
@@ -616,10 +512,7 @@
       "locationId": "lab",
       "foundAt": "2026-12-03T14:18:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观白色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "白色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["白色", "带收纳套"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -635,10 +528,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-22T15:58:00+08:00",
       "description": "在图书馆三楼自习区拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["银色", "无明显标识"],
       "secretFeature": "底部有记号笔标记",
       "storage": "图书馆服务台待领区",
       "status": "available",
@@ -654,10 +544,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-18T08:16:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "棕色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["棕色", "无明显标识"],
       "secretFeature": "刻有姓名缩写",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -673,10 +560,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-26T11:25:00+08:00",
       "description": "在图书馆借阅区拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "红色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["红色", "无明显标识"],
       "secretFeature": "刻有姓名缩写",
       "storage": "图书馆服务台待领区",
       "status": "available",
@@ -692,10 +576,7 @@
       "locationId": "lab",
       "foundAt": "2026-12-04T18:26:00+08:00",
       "description": "在实验楼电梯口拾到，外观墨绿色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "墨绿色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["墨绿色", "带收纳套"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -711,10 +592,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-12T20:30:00+08:00",
       "description": "在图书馆一楼服务台拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["银色", "有使用痕迹"],
       "secretFeature": "背面有卡通贴纸",
       "storage": "图书馆管理室待领区",
       "status": "available",
@@ -730,10 +608,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-21T17:31:00+08:00",
       "description": "在实验楼A305 机房拾到，外观米色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "米色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["米色", "带收纳套"],
       "secretFeature": "背面有卡通贴纸",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -749,10 +624,7 @@
       "locationId": "lib",
       "foundAt": "2026-12-02T11:53:00+08:00",
       "description": "在图书馆存包柜旁拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "红色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["红色", "有使用痕迹"],
       "secretFeature": "内侧贴有姓名贴",
       "storage": "图书馆管理室待领区",
       "status": "available",
@@ -768,10 +640,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-28T09:49:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观黑色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "黑色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["黑色", "带收纳套"],
       "secretFeature": "挂件上系了红绳",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -787,10 +656,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-28T09:24:00+08:00",
       "description": "在图书馆一楼服务台拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["银色", "无明显标识"],
       "secretFeature": "刻有姓名缩写",
       "storage": "图书馆服务台待领区",
       "status": "available",
@@ -806,10 +672,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-27T16:42:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "灰色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["灰色", "带收纳套"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼值班室待领区",
       "status": "available",
@@ -825,10 +688,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-25T09:35:00+08:00",
       "description": "在图书馆借阅区拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "深蓝色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["深蓝色", "无明显标识"],
       "secretFeature": "内侧贴有姓名贴",
       "storage": "图书馆管理室待领区",
       "status": "available",
@@ -844,10 +704,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-30T14:45:00+08:00",
       "description": "在实验楼一楼门厅拾到，外观白色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "白色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["白色", "有使用痕迹"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼管理室待领区",
       "status": "available",
@@ -863,10 +720,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-14T14:18:00+08:00",
       "description": "在图书馆借阅区拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "红色",
-        "外观完好"
-      ],
+      "publicFeatures": ["红色", "外观完好"],
       "secretFeature": "刻有姓名缩写",
       "storage": "图书馆值班室待领区",
       "status": "pending_review",
@@ -882,10 +736,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-25T19:38:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "灰色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["灰色", "有使用痕迹"],
       "secretFeature": "夹层里有一张便签",
       "storage": "实验楼服务台待领区",
       "status": "pending_review",
@@ -901,10 +752,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-24T17:44:00+08:00",
       "description": "在图书馆借阅区拾到，外观黑色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "黑色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["黑色", "有使用痕迹"],
       "secretFeature": "挂件上系了红绳",
       "storage": "图书馆服务台待领区",
       "status": "pending_review",
@@ -920,10 +768,7 @@
       "locationId": "lab",
       "foundAt": "2026-12-07T18:11:00+08:00",
       "description": "在实验楼一楼门厅拾到，外观红色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "红色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["红色", "无明显标识"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼服务台待领区",
       "status": "pending_review",
@@ -939,10 +784,7 @@
       "locationId": "lib",
       "foundAt": "2026-12-01T11:36:00+08:00",
       "description": "在图书馆存包柜旁拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "外观完好"
-      ],
+      "publicFeatures": ["银色", "外观完好"],
       "secretFeature": "挂件上系了红绳",
       "storage": "图书馆值班室待领区",
       "status": "pending_review",
@@ -958,10 +800,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-22T11:58:00+08:00",
       "description": "在实验楼实验室走廊拾到，外观棕色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "棕色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["棕色", "无明显标识"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼服务台待领区",
       "status": "pending_review",
@@ -977,10 +816,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-15T12:57:00+08:00",
       "description": "在图书馆存包柜旁拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "深蓝色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["深蓝色", "有使用痕迹"],
       "secretFeature": "刻有姓名缩写",
       "storage": "图书馆服务台待领区",
       "status": "claiming",
@@ -996,10 +832,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-13T17:48:00+08:00",
       "description": "在实验楼电梯口拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["银色", "无明显标识"],
       "secretFeature": "有轻微划痕",
       "storage": "实验楼值班室待领区",
       "status": "claiming",
@@ -1015,10 +848,7 @@
       "locationId": "lib",
       "foundAt": "2026-12-01T09:44:00+08:00",
       "description": "在图书馆三楼自习区拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["银色", "无明显标识"],
       "secretFeature": "内侧贴有姓名贴",
       "storage": "图书馆值班室待领区",
       "status": "claiming",
@@ -1034,10 +864,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-22T17:44:00+08:00",
       "description": "在实验楼电梯口拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "灰色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["灰色", "有使用痕迹"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼服务台待领区",
       "status": "claiming",
@@ -1053,10 +880,7 @@
       "locationId": "lib",
       "foundAt": "2026-12-08T13:38:00+08:00",
       "description": "在图书馆一楼服务台拾到，外观灰色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "灰色",
-        "有使用痕迹"
-      ],
+      "publicFeatures": ["灰色", "有使用痕迹"],
       "secretFeature": "挂件上系了红绳",
       "storage": "图书馆管理室待领区",
       "status": "claiming",
@@ -1072,10 +896,7 @@
       "locationId": "lab",
       "foundAt": "2026-12-08T20:38:00+08:00",
       "description": "在实验楼A305 机房拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "深蓝色",
-        "外观完好"
-      ],
+      "publicFeatures": ["深蓝色", "外观完好"],
       "secretFeature": "底部有记号笔标记",
       "storage": "实验楼服务台待领区",
       "status": "returned",
@@ -1091,10 +912,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-18T17:58:00+08:00",
       "description": "在图书馆借阅区拾到，外观深蓝色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "深蓝色",
-        "无明显标识"
-      ],
+      "publicFeatures": ["深蓝色", "无明显标识"],
       "secretFeature": "夹层里有一张便签",
       "storage": "图书馆管理室待领区",
       "status": "returned",
@@ -1110,10 +928,7 @@
       "locationId": "lab",
       "foundAt": "2026-11-15T08:29:00+08:00",
       "description": "在实验楼A305 机房拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "带收纳套"
-      ],
+      "publicFeatures": ["银色", "带收纳套"],
       "secretFeature": "有轻微划痕",
       "storage": "实验楼服务台待领区",
       "status": "returned",
@@ -1129,10 +944,7 @@
       "locationId": "lib",
       "foundAt": "2026-11-23T12:11:00+08:00",
       "description": "在图书馆存包柜旁拾到，外观银色，请失主描述物品的独有特征后提交认领申请。",
-      "publicFeatures": [
-        "银色",
-        "外观完好"
-      ],
+      "publicFeatures": ["银色", "外观完好"],
       "secretFeature": "内侧贴有姓名贴",
       "storage": "图书馆管理室待领区",
       "status": "returned",

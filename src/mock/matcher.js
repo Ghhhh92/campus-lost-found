@@ -45,9 +45,7 @@ export function matchItem(item, cond = {}, locationMap = {}) {
   }
 
   if (cond.keywords?.length) {
-    const haystack = [item.title, item.description, ...(item.publicFeatures || [])]
-      .join(' ')
-      .toLowerCase()
+    const haystack = [item.title, item.description, ...(item.publicFeatures || [])].join(' ').toLowerCase()
     const hit = cond.keywords.filter((k) => haystack.includes(String(k).toLowerCase()))
     if (!hit.length) return { matched: false }
     reasons.push(`关键词：${hit.join('、')}`)

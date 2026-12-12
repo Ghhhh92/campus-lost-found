@@ -30,12 +30,7 @@
           <!-- 左：图片 -->
           <div class="detail__media-wrap">
             <div class="detail__media card">
-              <img
-                v-if="activeImage"
-                :src="activeImage"
-                :alt="item.title"
-                class="detail__img"
-              />
+              <img v-if="activeImage" :src="activeImage" :alt="item.title" class="detail__img" />
               <ItemIllustration v-else :category="item.category" :color="item.categoryColor" />
               <StatusTag :status="item.status" class="detail__status" />
             </div>
@@ -54,7 +49,9 @@
             </div>
 
             <div class="notice card">
-              <p class="notice__title"><el-icon><CircleCheck /></el-icon> 认领须知</p>
+              <p class="notice__title">
+                <el-icon><CircleCheck /></el-icon> 认领须知
+              </p>
               <ul>
                 <li>认领时需填写只有失主知道的特征，公开描述里已有的不算。</li>
                 <li>审核通过后，携带学生证到服务点领取，逾期 7 天视为放弃。</li>
@@ -76,19 +73,27 @@
 
             <dl class="facts">
               <div class="fact">
-                <dt><el-icon><LocationInformation /></el-icon>拾获地点</dt>
+                <dt>
+                  <el-icon><LocationInformation /></el-icon>拾获地点
+                </dt>
                 <dd>{{ item.locationName }}</dd>
               </div>
               <div class="fact">
-                <dt><el-icon><Clock /></el-icon>拾获时间</dt>
+                <dt>
+                  <el-icon><Clock /></el-icon>拾获时间
+                </dt>
                 <dd>{{ formatDateTime(item.foundAt) }}</dd>
               </div>
               <div class="fact">
-                <dt><el-icon><Box /></el-icon>保管位置</dt>
+                <dt>
+                  <el-icon><Box /></el-icon>保管位置
+                </dt>
                 <dd>{{ canSeeStorage ? item.storage || '服务点待领区' : '登录后查看' }}</dd>
               </div>
               <div class="fact">
-                <dt><el-icon><View /></el-icon>浏览次数</dt>
+                <dt>
+                  <el-icon><View /></el-icon>浏览次数
+                </dt>
                 <dd class="numeric">{{ item.views }}</dd>
               </div>
             </dl>
@@ -228,20 +233,31 @@ const canSeeStorage = computed(() => auth.isLoggedIn)
 
 const steps = computed(() => {
   const status = item.value?.status
-  const stage =
-    {
-      pending_review: { done: 1, current: 1 },
-      available: { done: 3, current: 2 },
-      claiming: { done: 4, current: 3 },
-      returned: { done: 5, current: 4 },
-      removed: { done: 1, current: 1 },
-    }[status] || { done: 0, current: 0 }
+  const stage = {
+    pending_review: { done: 1, current: 1 },
+    available: { done: 3, current: 2 },
+    claiming: { done: 4, current: 3 },
+    returned: { done: 5, current: 4 },
+    removed: { done: 1, current: 1 },
+  }[status] || { done: 0, current: 0 }
 
   const list = [
     { label: '拾获登记', desc: '拾得者提交物品信息与保管位置', time: item.value?.createdAt || item.value?.foundAt },
-    { label: '信息核验', desc: status === 'pending_review' ? '值班人员正在核对信息' : '信息已通过核对', time: item.value?.reviewedAt },
-    { label: '公开招领', desc: status === 'available' ? '正在招领中，等待失主检索' : '失主可以按地点、时间与特征检索', time: item.value?.publishedAt },
-    { label: '认领审核', desc: status === 'claiming' ? '正在核对失主提供的特征' : '核对失主提供的未公开特征', time: null },
+    {
+      label: '信息核验',
+      desc: status === 'pending_review' ? '值班人员正在核对信息' : '信息已通过核对',
+      time: item.value?.reviewedAt,
+    },
+    {
+      label: '公开招领',
+      desc: status === 'available' ? '正在招领中，等待失主检索' : '失主可以按地点、时间与特征检索',
+      time: item.value?.publishedAt,
+    },
+    {
+      label: '认领审核',
+      desc: status === 'claiming' ? '正在核对失主提供的特征' : '核对失主提供的未公开特征',
+      time: null,
+    },
     { label: '交还失主', desc: '凭学生证到服务点领取', time: null },
   ]
   return list.map((step, idx) => ({
@@ -387,7 +403,7 @@ async function copyLink() {
 }
 
 .notice li::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 9px;
@@ -570,7 +586,7 @@ async function copyLink() {
 }
 
 .timeline__item::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 12px;
   left: 0;

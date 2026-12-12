@@ -144,6 +144,10 @@ function listItems(ctx) {
     }
   }
 
+  if (isAdminScope && query.status && query.status !== 'all') {
+    list = list.filter((i) => i.status === query.status)
+  }
+
   if (query.category && query.category !== 'all') {
     list = list.filter((i) => i.category === query.category)
   }
@@ -182,9 +186,9 @@ function listItems(ctx) {
 
   const sort = query.sort || 'latest'
   list.sort((a, b) => {
-    if (sort === 'oldest') return new Date(a.foundAt) - new Date(b.foundAt)
+    if (sort === 'oldest') return new Date(a.foundAt).getTime() - new Date(b.foundAt).getTime()
     if (sort === 'popular') return (b.views || 0) - (a.views || 0)
-    return new Date(b.foundAt) - new Date(a.foundAt)
+    return new Date(b.foundAt).getTime() - new Date(a.foundAt).getTime()
   })
 
   const total = list.length
@@ -211,12 +215,7 @@ function getItem(ctx) {
   persist()
 
   const related = db.items
-    .filter(
-      (i) =>
-        i.id !== item.id &&
-        i.category === item.category &&
-        ['available', 'claiming'].includes(i.status)
-    )
+    .filter((i) => i.id !== item.id && i.category === item.category && ['available', 'claiming'].includes(i.status))
     .slice(0, 3)
     .map((i) => decorate(i, ctx.user))
 
@@ -289,6 +288,15 @@ function updateItem(ctx) {
     if (!isOwner || action !== 'withdraw') throw new ApiError(403, '没有该操作的权限')
     item.status = 'removed'
     item.updatedAt = nowISO()
+    // 撤销发布时连带关闭进行中的认领，避免后台留下“物品已下架、申请仍待审”的孤儿记录
+    db.claims
+      .filter((c) => c.itemId === item.id && ['pending', 'need_more'].includes(c.status))
+      .forEach((c) => {
+        c.status = 'rejected'
+        c.reviewedAt = nowISO()
+        c.reviewNote = '发布者已撤销该信息，申请自动关闭'
+        notify(c.applicantId, 'claim', '认领申请已关闭', `「${item.title}」已被发布者撤销，申请自动关闭。`, item.id)
+      })
     persist()
     return decorate(item, user)
   }
@@ -315,7 +323,11 @@ function updateItem(ctx) {
     const locationMap = Object.fromEntries(db.locations.map((l) => [l.id, l.name]))
     for (const sub of db.subscriptions) {
       if (!sub.enabled) continue
-      const result = matchItem({ ...item, categoryName: db.categories.find((c) => c.id === item.category)?.name }, sub.conditions, locationMap)
+      const result = matchItem(
+        { ...item, categoryName: db.categories.find((c) => c.id === item.category)?.name },
+        sub.conditions,
+        locationMap
+      )
       if (result.matched) {
         sub.hitCount = (sub.hitCount || 0) + 1
         sub.lastHitAt = nowISO()
@@ -329,7 +341,13 @@ function updateItem(ctx) {
       }
     }
     if (item.publisherId) {
-      notify(item.publisherId, 'item', '你发布的物品已上架', `「${item.title}」已通过信息审核，现可在首页被检索到。`, item.id)
+      notify(
+        item.publisherId,
+        'item',
+        '你发布的物品已上架',
+        `「${item.title}」已通过信息审核，现可在首页被检索到。`,
+        item.id
+      )
     }
   }
 
@@ -356,7 +374,7 @@ function myPublished(ctx) {
   const user = requireUser(ctx)
   const list = db.items
     .filter((i) => i.publisherId === user.id)
-    .sort((a, b) => new Date(b.createdAt || b.foundAt) - new Date(a.createdAt || a.foundAt))
+    .sort((a, b) => new Date(b.createdAt || b.foundAt).getTime() - new Date(a.createdAt || a.foundAt).getTime())
     .map((i) => decorate(i, user))
   return { list, total: list.length }
 }
@@ -366,7 +384,7 @@ function myClaims(ctx) {
   const user = requireUser(ctx)
   const list = db.claims
     .filter((c) => c.applicantId === user.id)
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .map((c) => {
       const item = db.items.find((i) => i.id === c.itemId)
       return {
@@ -397,8 +415,7 @@ function createClaim(ctx) {
 
   const { reason, evidence, contact } = ctx.body
   if (!reason || String(reason).trim().length < 10) throw new ApiError(400, '请描述遗失经过，至少 10 个字')
-  if (!evidence || String(evidence).trim().length < 6)
-    throw new ApiError(400, '请填写至少一项只有失主知道的特征')
+  if (!evidence || String(evidence).trim().length < 6) throw new ApiError(400, '请填写至少一项只有失主知道的特征')
 
   const claim = {
     id: `CL${today()}${String(db.claims.length + 1).padStart(3, '0')}`,
@@ -418,8 +435,20 @@ function createClaim(ctx) {
   item.status = 'claiming'
   item.updatedAt = nowISO()
 
-  notify(user.id, 'claim', '认领申请已提交', `你申请的「${item.title}」已提交，值班人员会在 1 个工作日内核验。`, item.id)
-  notify(item.publisherId, 'claim', '你的拾物有新的认领申请', `「${item.title}」收到一份认领申请，等待值班人员审核。`, item.id)
+  notify(
+    user.id,
+    'claim',
+    '认领申请已提交',
+    `你申请的「${item.title}」已提交，值班人员会在 1 个工作日内核验。`,
+    item.id
+  )
+  notify(
+    item.publisherId,
+    'claim',
+    '你的拾物有新的认领申请',
+    `「${item.title}」收到一份认领申请，等待值班人员审核。`,
+    item.id
+  )
 
   persist()
   return claim
@@ -434,7 +463,7 @@ function listClaims(ctx) {
   if (ctx.query.status && ctx.query.status !== 'all') {
     list = list.filter((c) => c.status === ctx.query.status)
   }
-  list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+  list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   return {
     list: list.map((c) => {
       const item = db.items.find((i) => i.id === c.itemId)
@@ -474,7 +503,13 @@ function reviewClaim(ctx) {
         c.reviewedAt = nowISO()
         notify(c.applicantId, 'claim', '认领申请未通过', `「${item.title}」已由其他申请人完成核验并领取。`, item.id)
       })
-    notify(claim.applicantId, 'claim', '认领申请已通过', `「${item.title}」核验通过，请携带学生证到${item.storage || '失物招领点'}领取。`, item.id)
+    notify(
+      claim.applicantId,
+      'claim',
+      '认领申请已通过',
+      `「${item.title}」核验通过，请携带学生证到${item.storage || '失物招领点'}领取。`,
+      item.id
+    )
     notify(item.publisherId, 'item', '你发布的物品已归还', `「${item.title}」已完成交还，感谢你的拾金不昧。`, item.id)
   } else if (action === 'reject') {
     claim.status = 'rejected'
@@ -482,10 +517,22 @@ function reviewClaim(ctx) {
       (c) => c.itemId === item.id && c.id !== claim.id && ['pending', 'need_more'].includes(c.status)
     )
     if (!others) item.status = 'available'
-    notify(claim.applicantId, 'claim', '认领申请未通过', `「${item.title}」：${note || '所提供特征与物品不符。'}`, item.id)
+    notify(
+      claim.applicantId,
+      'claim',
+      '认领申请未通过',
+      `「${item.title}」：${note || '所提供特征与物品不符。'}`,
+      item.id
+    )
   } else {
     claim.status = 'need_more'
-    notify(claim.applicantId, 'claim', '认领申请需要补充材料', `「${item.title}」：${note || '请补充更多物品特征。'}`, item.id)
+    notify(
+      claim.applicantId,
+      'claim',
+      '认领申请需要补充材料',
+      `「${item.title}」：${note || '请补充更多物品特征。'}`,
+      item.id
+    )
   }
 
   persist()
@@ -501,7 +548,7 @@ function listNotifications(ctx) {
   const user = requireUser(ctx)
   const list = db.notifications
     .filter((n) => n.userId === user.id)
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   return { list, unread: list.filter((n) => !n.read).length }
 }
 
@@ -583,6 +630,100 @@ function toggleSubscription(ctx) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 字典维护                                                            */
+/* ------------------------------------------------------------------ */
+
+function listDictionaryCategories(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  return { list: db.categories.map((c) => ({ ...c, itemCount: db.items.filter((i) => i.category === c.id).length })) }
+}
+
+function createDictionaryCategory(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const { name, color } = ctx.body
+  if (!name || !String(name).trim()) throw new ApiError(400, '请填写分类名称')
+  const id = nextSeq('c', db.categories)
+  const category = { id, name: String(name).trim(), en: '', color: color || '#6b7a75' }
+  db.categories.push(category)
+  persist()
+  return category
+}
+
+function updateDictionaryCategory(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const category = db.categories.find((c) => c.id === ctx.params.id)
+  if (!category) throw new ApiError(404, '分类不存在')
+  const { name, color } = ctx.body
+  if (name !== undefined) category.name = String(name).trim()
+  if (color !== undefined) category.color = color
+  persist()
+  return category
+}
+
+function deleteDictionaryCategory(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const category = db.categories.find((c) => c.id === ctx.params.id)
+  if (!category) throw new ApiError(404, '分类不存在')
+  if (db.items.some((i) => i.category === category.id)) throw new ApiError(409, '该分类下仍有物品，不能删除')
+  db.categories = db.categories.filter((c) => c.id !== category.id)
+  persist()
+  return { ok: true }
+}
+
+function listDictionaryLocations(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  return { list: db.locations.map((l) => ({ ...l, itemCount: db.items.filter((i) => i.locationId === l.id).length })) }
+}
+
+function createDictionaryLocation(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const { name, short, aliases = [] } = ctx.body
+  if (!name || !String(name).trim()) throw new ApiError(400, '请填写地点名称')
+  const id = nextSeq('loc', db.locations)
+  const location = {
+    id,
+    name: String(name).trim(),
+    short: String(short || name)
+      .trim()
+      .slice(0, 8),
+    aliases: (Array.isArray(aliases) ? aliases : [aliases]).filter(Boolean),
+  }
+  db.locations.push(location)
+  persist()
+  return location
+}
+
+function updateDictionaryLocation(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const location = db.locations.find((l) => l.id === ctx.params.id)
+  if (!location) throw new ApiError(404, '地点不存在')
+  const { name, short, aliases } = ctx.body
+  if (name !== undefined) location.name = String(name).trim()
+  if (short !== undefined) location.short = String(short).trim()
+  if (aliases !== undefined) location.aliases = (Array.isArray(aliases) ? aliases : [aliases]).filter(Boolean)
+  persist()
+  return location
+}
+
+function deleteDictionaryLocation(ctx) {
+  requireAdmin(ctx)
+  const db = getDB()
+  const location = db.locations.find((l) => l.id === ctx.params.id)
+  if (!location) throw new ApiError(404, '地点不存在')
+  if (db.items.some((i) => i.locationId === location.id)) throw new ApiError(409, '该地点下仍有物品，不能删除')
+  db.locations = db.locations.filter((l) => l.id !== location.id)
+  persist()
+  return { ok: true }
+}
+
+/* ------------------------------------------------------------------ */
 /* 管理概览与系统                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -641,6 +782,7 @@ function reset(ctx) {
 /* 路由表                                                              */
 /* ------------------------------------------------------------------ */
 
+/** @type {Array<[string, RegExp, (ctx: any) => any, string[]?]>} */
 const routes = [
   ['POST', /^\/auth\/login$/, login],
   ['GET', /^\/auth\/me$/, me],
@@ -661,6 +803,14 @@ const routes = [
   ['POST', /^\/subscriptions$/, createSubscription],
   ['PATCH', /^\/subscriptions\/([^/]+)\/toggle$/, toggleSubscription, ['id']],
   ['DELETE', /^\/subscriptions\/([^/]+)$/, deleteSubscription, ['id']],
+  ['GET', /^\/dictionary\/categories$/, listDictionaryCategories],
+  ['POST', /^\/dictionary\/categories$/, createDictionaryCategory],
+  ['PATCH', /^\/dictionary\/categories\/([^/]+)$/, updateDictionaryCategory, ['id']],
+  ['DELETE', /^\/dictionary\/categories\/([^/]+)$/, deleteDictionaryCategory, ['id']],
+  ['GET', /^\/dictionary\/locations$/, listDictionaryLocations],
+  ['POST', /^\/dictionary\/locations$/, createDictionaryLocation],
+  ['PATCH', /^\/dictionary\/locations\/([^/]+)$/, updateDictionaryLocation, ['id']],
+  ['DELETE', /^\/dictionary\/locations\/([^/]+)$/, deleteDictionaryLocation, ['id']],
   ['GET', /^\/admin\/overview$/, overview],
   ['POST', /^\/system\/reset$/, reset],
 ]
@@ -668,7 +818,10 @@ const routes = [
 export async function handleRequest(config) {
   const method = String(config.method || 'get').toUpperCase()
   const rawUrl = String(config.url || '')
-  const path = rawUrl.replace(/^https?:\/\/[^/]+/, '').replace(/^\/api/, '').split('?')[0]
+  const path = rawUrl
+    .replace(/^https?:\/\/[^/]+/, '')
+    .replace(/^\/api/, '')
+    .split('?')[0]
 
   let body = {}
   if (config.data) {

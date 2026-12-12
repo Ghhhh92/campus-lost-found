@@ -26,9 +26,7 @@ function shiftISO(value, days) {
 function shiftDB(db) {
   const from = db.meta.shiftedTo || db.meta.anchorDate
   const today = dateKey(new Date())
-  const days = Math.round(
-    (new Date(`${today}T00:00:00`).getTime() - new Date(`${from}T00:00:00`).getTime()) / DAY
-  )
+  const days = Math.round((new Date(`${today}T00:00:00`).getTime() - new Date(`${from}T00:00:00`).getTime()) / DAY)
   if (!days) return false
 
   const fields = ['foundAt', 'createdAt', 'updatedAt', 'reviewedAt', 'publishedAt', 'lastHitAt']

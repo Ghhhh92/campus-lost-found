@@ -33,11 +33,8 @@ const randInt = (min, max) => min + Math.floor(rand() * (max - min + 1))
 
 const pad = (n) => String(n).padStart(2, '0')
 const fmt = (d) =>
-  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
-    d.getHours()
-  )}:${pad(d.getMinutes())}:00+08:00`
-const fmtDate = (d) =>
-  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00+08:00`
+const fmtDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
 const ANCHOR = new Date('2026-12-11T09:00:00+08:00')
 const daysAgo = (n, h = randInt(8, 20), m = randInt(0, 59)) => {
@@ -167,8 +164,7 @@ const heroItems = [
     color: '黑色',
     locationId: 'bld2',
     foundAt: fmt(daysAgo(1, 14, 5)),
-    description:
-      '二教 302 教室讲台旁拾获，黑色有线耳机，3.5mm 圆孔插头，线材有使用痕迹。',
+    description: '二教 302 教室讲台旁拾获，黑色有线耳机，3.5mm 圆孔插头，线材有使用痕迹。',
     publicFeatures: ['黑色', '有线', '3.5mm 接口'],
     secretFeature: '线材靠近插头处缠了一圈白色绝缘胶带',
     storage: '第二教学楼一楼服务台 A-03 号柜',
@@ -184,8 +180,7 @@ const heroItems = [
     color: '白色',
     locationId: 'lib',
     foundAt: fmt(daysAgo(2, 9, 20)),
-    description:
-      '图书馆三楼自习区桌面遗落，只有右耳一只，无充电盒。请描述耳机上的细节特征后认领。',
+    description: '图书馆三楼自习区桌面遗落，只有右耳一只，无充电盒。请描述耳机上的细节特征后认领。',
     publicFeatures: ['白色', '单只右耳', '无充电盒'],
     secretFeature: '耳机柄内侧刻有姓名缩写 "W.Y.T"',
     storage: '图书馆一楼服务台 B-11 号柜',
@@ -330,7 +325,14 @@ const heroItems = [
 
 const templates = {
   electronics: ['无线蓝牙耳机', '有线耳机', '充电宝', 'Type-C 数据线', 'U 盘', '无线鼠标', '电子手表', '耳机充电盒'],
-  books: ['高等数学（上册）教材', '大学英语综合教程', '线性代数笔记本', '数据结构教材', '专业课实验报告册', '概率论习题集'],
+  books: [
+    '高等数学（上册）教材',
+    '大学英语综合教程',
+    '线性代数笔记本',
+    '数据结构教材',
+    '专业课实验报告册',
+    '概率论习题集',
+  ],
   card: ['校园一卡通', '学生证', '身份证', '银行卡', '图书借阅卡'],
   keys: ['宿舍钥匙', '钥匙串', '自行车钥匙', '柜子钥匙'],
   clothing: ['连帽卫衣', '针织围巾', '棒球帽', '手套', '防晒外套'],
@@ -578,6 +580,4 @@ const db = {
 mkdirSync(dirname(OUT), { recursive: true })
 writeFileSync(OUT, JSON.stringify(db, null, 2), 'utf8')
 
-console.log(
-  `[mock] 已生成 ${items.length} 条物品、${claims.length} 条认领、${notifications.length} 条消息 -> ${OUT}`
-)
+console.log(`[mock] 已生成 ${items.length} 条物品、${claims.length} 条认领、${notifications.length} 条消息 -> ${OUT}`)
