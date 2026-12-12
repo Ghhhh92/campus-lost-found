@@ -25,9 +25,7 @@ const router = useRouter()
   gap: var(--space-3);
   padding: var(--space-8);
   text-align: center;
-  background:
-    radial-gradient(700px 400px at 50% 0%, rgba(22, 107, 87, 0.1), transparent 65%),
-    var(--bg);
+  background: radial-gradient(700px 400px at 50% 0%, rgba(22, 107, 87, 0.1), transparent 65%), var(--bg);
 }
 
 .notfound__num {

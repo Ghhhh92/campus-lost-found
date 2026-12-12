@@ -8,6 +8,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json",
     "mock:gen": "node scripts/gen-mock.mjs",
     "test:parser": "node scripts/test-query-parser.mjs"
   },
@@ -24,7 +29,14 @@
     "vue-router": "^5.7.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }
 }

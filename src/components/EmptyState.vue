@@ -4,7 +4,13 @@
       <svg viewBox="0 0 120 100" fill="none">
         <ellipse cx="60" cy="86" rx="34" ry="6" fill="currentColor" opacity=".07" />
         <rect x="30" y="30" width="60" height="42" rx="8" stroke="currentColor" stroke-width="2.4" opacity=".45" />
-        <path d="M42 46h20M42 54h30M42 62h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".3" />
+        <path
+          d="M42 46h20M42 54h30M42 62h14"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          opacity=".3"
+        />
         <circle cx="82" cy="30" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="2.4" opacity=".55" />
         <path d="M75 30h14M82 23v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55" />
       </svg>

@@ -44,7 +44,9 @@ async function mockAdapter(config) {
       config,
       request: {},
     }
-    const err = new Error(error.message || '请求失败')
+    const err = /** @type {Error & { response?: any, config?: any, isAxiosError?: boolean }} */ (
+      new Error(error.message || '请求失败')
+    )
     err.response = response
     err.config = config
     err.isAxiosError = true

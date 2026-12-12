@@ -10,8 +10,7 @@
             <em>也许正被人好好保管</em>
           </h1>
           <p class="hero__sub">
-            把散落在群聊和公告栏里的失物信息收拢到一处。用一句话描述你丢失的经过，
-            系统会帮你翻出最像的那几件。
+            把散落在群聊和公告栏里的失物信息收拢到一处。用一句话描述你丢失的经过， 系统会帮你翻出最像的那几件。
           </p>
 
           <form class="search" role="search" @submit.prevent="onSearch">
@@ -29,13 +28,7 @@
 
           <div class="search__hints">
             <span class="search__hints-label">换个说法</span>
-            <button
-              v-for="hint in hints"
-              :key="hint"
-              type="button"
-              class="search__hint"
-              @click="applyHint(hint)"
-            >
+            <button v-for="hint in hints" :key="hint" type="button" class="search__hint" @click="applyHint(hint)">
               {{ hint }}
             </button>
           </div>
@@ -91,9 +84,7 @@
               </p>
               <p class="parse__raw">“{{ parseResult.rawText }}”</p>
             </div>
-            <span class="parse__confidence">
-              识别度 {{ Math.round(parseResult.confidence * 100) }}%
-            </span>
+            <span class="parse__confidence"> 识别度 {{ Math.round(parseResult.confidence * 100) }}% </span>
           </div>
 
           <div class="parse__chips">
@@ -150,19 +141,21 @@
         <div class="toolbar__left">
           <el-select v-model="filters.locationId" placeholder="拾获地点" class="tool" @change="resetPage">
             <el-option label="全部地点" value="all" />
-            <el-option
-              v-for="loc in meta.locations"
-              :key="loc.id"
-              :label="loc.name"
-              :value="loc.id"
-            />
+            <el-option v-for="loc in meta.locations" :key="loc.id" :label="loc.name" :value="loc.id" />
           </el-select>
 
           <el-select v-model="filters.range" placeholder="时间范围" class="tool" @change="onRangeChange">
             <el-option v-for="opt in rangeOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
           </el-select>
 
-          <el-select v-model="filters.colors" multiple collapse-tags placeholder="颜色" class="tool tool--color" @change="resetPage">
+          <el-select
+            v-model="filters.colors"
+            multiple
+            collapse-tags
+            placeholder="颜色"
+            class="tool tool--color"
+            @change="resetPage"
+          >
             <el-option v-for="color in COLOR_OPTIONS" :key="color" :label="color" :value="color" />
           </el-select>
         </div>
@@ -201,11 +194,7 @@
       </div>
 
       <!-- 错误 -->
-      <EmptyState
-        v-else-if="error"
-        title="列表加载失败"
-        :description="error"
-      >
+      <EmptyState v-else-if="error" title="列表加载失败" :description="error">
         <template #action>
           <el-button type="primary" round @click="fetchItems">重新加载</el-button>
         </template>
@@ -264,14 +253,16 @@ const auth = useAuthStore()
 
 const COLOR_OPTIONS = ['黑色', '白色', '灰色', '深蓝色', '银色', '棕色', '红色', '米色']
 
-const hints = [
-  '昨天下午在二教丢了深色耳机',
-  '今天上午在图书馆丢了校园卡',
-  '前天晚上在体育馆丢了钥匙',
-]
+const hints = ['昨天下午在二教丢了深色耳机', '今天上午在图书馆丢了校园卡', '前天晚上在体育馆丢了钥匙']
 
 const previews = [
-  { title: '黑色无线耳机', meta: '第二教学楼 · 昨天 15:40', category: 'electronics', color: '#166b57', status: 'available' },
+  {
+    title: '黑色无线耳机',
+    meta: '第二教学楼 · 昨天 15:40',
+    category: 'electronics',
+    color: '#166b57',
+    status: 'available',
+  },
   { title: '深蓝色保温杯', meta: '第二教学楼 · 3 天前', category: 'umbrella', color: '#4a7dbf', status: 'available' },
   { title: '校园一卡通', meta: '第一食堂 · 已归还', category: 'card', color: '#3f6fa8', status: 'returned' },
 ]
@@ -305,13 +296,7 @@ const customLabel = computed(() => {
   if (!filters.dateFrom) return '自定义时间'
   const [, m, d] = filters.dateFrom.split('-')
   const period =
-    filters.hourFrom != null
-      ? filters.hourFrom >= 13
-        ? ' 下午'
-        : filters.hourFrom >= 11
-          ? ' 中午'
-          : ' 上午'
-      : ''
+    filters.hourFrom != null ? (filters.hourFrom >= 13 ? ' 下午' : filters.hourFrom >= 11 ? ' 中午' : ' 上午') : ''
   return `${Number(m)} 月 ${Number(d)} 日${period}`
 })
 
@@ -633,7 +618,7 @@ if (q.page) filters.page = Number(q.page) || 1
 }
 
 .hero__title em::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -663,12 +648,16 @@ if (q.page) filters.page = Number(q.page) || 1
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
   max-width: 620px;
-  transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
 }
 
 .search:focus-within {
   border-color: var(--brand-300);
-  box-shadow: 0 0 0 4px rgba(22, 107, 87, 0.08), var(--shadow-md);
+  box-shadow:
+    0 0 0 4px rgba(22, 107, 87, 0.08),
+    var(--shadow-md);
 }
 
 .search__icon {
@@ -701,7 +690,9 @@ if (q.page) filters.page = Number(q.page) || 1
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow-brand);
-  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .search__btn:hover {

@@ -78,7 +78,6 @@ const navs = [
   { to: '/admin/dictionary', label: '字典维护', icon: 'Collection', exact: false },
 ]
 
-
 function isActive(item) {
   if (item.exact) return route.path === item.to
   return route.path.startsWith(item.to)
@@ -132,7 +131,9 @@ function logout() {
   color: rgba(255, 255, 255, 0.72);
   font-size: var(--text-base);
   font-weight: 500;
-  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .admin__nav-item:hover {

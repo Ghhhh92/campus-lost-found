@@ -22,11 +22,7 @@
       <div v-for="i in 4" :key="i" class="skeleton claim-skeleton"></div>
     </div>
 
-    <EmptyState
-      v-else-if="!list.length"
-      title="该分类下暂无认领申请"
-      description="学生提交认领后会进入待审核队列。"
-    />
+    <EmptyState v-else-if="!list.length" title="该分类下暂无认领申请" description="学生提交认领后会进入待审核队列。" />
 
     <div v-else class="claim-list">
       <article v-for="c in list" :key="c.id" class="claim-card card">
@@ -46,7 +42,9 @@
             <p class="claim-card__meta">联系方式：{{ c.contact }}</p>
           </div>
           <div class="claim-card__col claim-card__col--secret">
-            <span class="claim-card__label"><el-icon><Lock /></el-icon>物品核验特征（不公开）</span>
+            <span class="claim-card__label"
+              ><el-icon><Lock /></el-icon>物品核验特征（不公开）</span
+            >
             <p class="claim-card__text">{{ c.item?.secretFeature || '未填写' }}</p>
           </div>
         </div>
@@ -58,12 +56,7 @@
         <div class="claim-card__foot">
           <span class="claim-card__meta">同一物品还有 {{ otherPending(c) }} 份在审申请</span>
           <div class="claim-card__ops">
-            <el-button
-              v-if="['pending', 'need_more'].includes(c.status)"
-              text
-              type="primary"
-              @click="open(c)"
-            >
+            <el-button v-if="['pending', 'need_more'].includes(c.status)" text type="primary" @click="open(c)">
               审核
             </el-button>
             <el-button v-else text @click="open(c)">查看</el-button>
@@ -151,7 +144,8 @@ function open(c) {
 }
 
 function otherPending(c) {
-  return list.value.filter((x) => x.itemId === c.itemId && x.id !== c.id && ['pending', 'need_more'].includes(x.status)).length
+  return list.value.filter((x) => x.itemId === c.itemId && x.id !== c.id && ['pending', 'need_more'].includes(x.status))
+    .length
 }
 
 function claimLabel(status) {
@@ -167,16 +161,12 @@ async function act(action, label = '处理意见') {
   let note = ''
   if (action !== 'approve') {
     try {
-      const res = await ElMessageBox.prompt(
-        `请填写${label}，将发送给申请人`,
-        label,
-        {
-          confirmButtonText: '确认',
-          cancelButtonText: '取消',
-          inputType: 'textarea',
-          inputPlaceholder: `例如：请补充${label}`,
-        }
-      )
+      const res = await ElMessageBox.prompt(`请填写${label}，将发送给申请人`, label, {
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        inputType: 'textarea',
+        inputPlaceholder: `例如：请补充${label}`,
+      })
       note = res.value || ''
     } catch {
       return

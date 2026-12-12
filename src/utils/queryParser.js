@@ -7,8 +7,6 @@
  * - 识别不了的部分不猜，明确提示"未识别"，交给用户手动补。
  */
 
-const CN_NUM = { 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 }
-
 const WEEK_MAP = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7 }
 
 const PERIODS = [
@@ -22,7 +20,26 @@ const PERIODS = [
 
 /** 物品词典：命中后同时决定分类与检索关键词 */
 const OBJECT_DICT = [
-  { cat: 'electronics', words: ['无线耳机', '蓝牙耳机', '耳机', '充电宝', '数据线', '充电线', 'U盘', '优盘', '鼠标', '键盘', '手表', '手机', '平板', '电脑', '充电器'] },
+  {
+    cat: 'electronics',
+    words: [
+      '无线耳机',
+      '蓝牙耳机',
+      '耳机',
+      '充电宝',
+      '数据线',
+      '充电线',
+      'U盘',
+      '优盘',
+      '鼠标',
+      '键盘',
+      '手表',
+      '手机',
+      '平板',
+      '电脑',
+      '充电器',
+    ],
+  },
   { cat: 'card', words: ['校园卡', '一卡通', '学生证', '身份证', '银行卡', '饭卡', '借阅卡', '公交卡'] },
   { cat: 'books', words: ['教材', '课本', '笔记', '复习全书', '习题集', '资料', '书本', '真题', '实验报告'] },
   { cat: 'keys', words: ['钥匙串', '钥匙', '门禁卡'] },
@@ -32,7 +49,23 @@ const OBJECT_DICT = [
   { cat: 'other', words: ['眼镜', '钱包', '化妆包', '收纳盒', '耳机盒', '卡包', '背包', '书包'] },
 ]
 
-const COLOR_WORDS = ['黑色', '白色', '深蓝色', '浅蓝色', '蓝色', '灰色', '银色', '棕色', '红色', '米色', '墨绿色', '绿色', '粉色', '黄色', '紫色']
+const COLOR_WORDS = [
+  '黑色',
+  '白色',
+  '深蓝色',
+  '浅蓝色',
+  '蓝色',
+  '灰色',
+  '银色',
+  '棕色',
+  '红色',
+  '米色',
+  '墨绿色',
+  '绿色',
+  '粉色',
+  '黄色',
+  '紫色',
+]
 
 const COLOR_GROUPS = {
   深色: ['黑色', '深蓝色', '深灰色', '墨绿色'],
@@ -185,7 +218,7 @@ function parseColors(text) {
  * @param {{ locations: Array, categories: Array }} meta 字典
  * @param {Date} now 便于测试注入
  */
-export function parseQuery(raw, meta = {}, now = new Date()) {
+export function parseQuery(raw, meta = { locations: [], categories: [] }, now = new Date()) {
   const text = normalize(raw)
   const conditions = {}
   const chips = []
@@ -270,9 +303,7 @@ export function describeConditions(cond = {}, meta = {}) {
     parts.push(loc?.name || cond.locationId)
   }
   if (cond.categories?.length) {
-    const names = cond.categories.map(
-      (id) => (meta.categories || []).find((c) => c.id === id)?.name || id
-    )
+    const names = cond.categories.map((id) => (meta.categories || []).find((c) => c.id === id)?.name || id)
     parts.push(names.join('/'))
   }
   if (cond.colors?.length) parts.push(cond.colors.slice(0, 3).join('、'))

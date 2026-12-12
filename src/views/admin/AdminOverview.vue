@@ -15,28 +15,36 @@
     <template v-else-if="data">
       <section class="stat-grid">
         <button type="button" class="stat-card card" @click="router.push('/admin/items')">
-          <span class="stat-card__icon" style="background:#fdf4e3;color:#b8781f"><el-icon :size="20"><Document /></el-icon></span>
+          <span class="stat-card__icon" style="background: #fdf4e3; color: #b8781f"
+            ><el-icon :size="20"><Document /></el-icon
+          ></span>
           <span class="stat-card__meta">
             <strong>{{ data.pendingItems }}</strong>
             <span>待审核信息</span>
           </span>
         </button>
         <button type="button" class="stat-card card" @click="router.push('/admin/claims')">
-          <span class="stat-card__icon" style="background:#eef3f9;color:#3f6fa8"><el-icon :size="20"><Stamp /></el-icon></span>
+          <span class="stat-card__icon" style="background: #eef3f9; color: #3f6fa8"
+            ><el-icon :size="20"><Stamp /></el-icon
+          ></span>
           <span class="stat-card__meta">
             <strong>{{ data.pendingClaims }}</strong>
             <span>待审核认领</span>
           </span>
         </button>
         <div class="stat-card card">
-          <span class="stat-card__icon" style="background:#ebf5f1;color:#166b57"><el-icon :size="20"><Box /></el-icon></span>
+          <span class="stat-card__icon" style="background: #ebf5f1; color: #166b57"
+            ><el-icon :size="20"><Box /></el-icon
+          ></span>
           <span class="stat-card__meta">
             <strong>{{ (data.byStatus.available || 0) + (data.byStatus.claiming || 0) }}</strong>
             <span>在架物品</span>
           </span>
         </div>
         <div class="stat-card card">
-          <span class="stat-card__icon" style="background:#f6f0fb;color:#7a4aa8"><el-icon :size="20"><CircleCheck /></el-icon></span>
+          <span class="stat-card__icon" style="background: #f6f0fb; color: #7a4aa8"
+            ><el-icon :size="20"><CircleCheck /></el-icon
+          ></span>
           <span class="stat-card__meta">
             <strong>{{ data.returnRate }}%</strong>
             <span>归还率</span>

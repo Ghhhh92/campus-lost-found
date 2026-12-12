@@ -9,29 +9,14 @@
       </div>
     </div>
 
-    <button
-      v-if="modelValue.length < max"
-      type="button"
-      class="image-uploader__add"
-      :disabled="busy"
-      @click="pick"
-    >
+    <button v-if="modelValue.length < max" type="button" class="image-uploader__add" :disabled="busy" @click="pick">
       <el-icon :size="20"><Plus /></el-icon>
       <span>{{ busy ? '处理中…' : '添加图片' }}</span>
     </button>
 
-    <input
-      ref="inputRef"
-      type="file"
-      accept="image/*"
-      multiple
-      class="image-uploader__input"
-      @change="onChange"
-    />
+    <input ref="inputRef" type="file" accept="image/*" multiple class="image-uploader__input" @change="onChange" />
 
-    <p class="image-uploader__hint">
-      最多 {{ max }} 张，自动压缩至长边 {{ maxEdge }}px 内、体积 {{ maxSize }}KB 左右
-    </p>
+    <p class="image-uploader__hint">最多 {{ max }} 张，自动压缩至长边 {{ maxEdge }}px 内、体积 {{ maxSize }}KB 左右</p>
   </div>
 </template>
 
@@ -203,7 +188,9 @@ async function compress(file) {
   color: var(--brand-600);
   font-size: var(--text-xs);
   cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .image-uploader__add:hover {

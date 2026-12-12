@@ -79,7 +79,6 @@ import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import ItemIllustration from '@/components/ItemIllustration.vue'
 import { claimApi } from '@/api'
-import { useAuthStore } from '@/stores/auth'
 import { formatDateTime } from '@/utils/format'
 
 const props = defineProps({
@@ -89,7 +88,6 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'submitted'])
 
-const auth = useAuthStore()
 const formRef = ref(null)
 const submitting = ref(false)
 

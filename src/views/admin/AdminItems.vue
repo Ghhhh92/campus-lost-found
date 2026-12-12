@@ -29,7 +29,13 @@
         @keyup.enter="reload"
         @clear="reload"
       />
-      <el-select v-model="filters.locationId" placeholder="全部地点" clearable class="admin-page__location" @change="reload">
+      <el-select
+        v-model="filters.locationId"
+        placeholder="全部地点"
+        clearable
+        class="admin-page__location"
+        @change="reload"
+      >
         <el-option v-for="l in meta.locations" :key="l.id" :label="l.name" :value="l.id" />
       </el-select>
       <el-button type="primary" @click="reload">查询</el-button>
@@ -86,13 +92,27 @@
         </div>
 
         <h2 class="review__title">{{ current.title }}</h2>
-        <p class="review__sub">{{ current.categoryName }} · {{ current.locationName }} · {{ formatDateTime(current.foundAt) }}</p>
+        <p class="review__sub">
+          {{ current.categoryName }} · {{ current.locationName }} · {{ formatDateTime(current.foundAt) }}
+        </p>
 
         <dl class="review__facts">
-          <div><dt>颜色</dt><dd>{{ current.color || '未填写' }}</dd></div>
-          <div><dt>保管位置</dt><dd>{{ current.storage || '未填写' }}</dd></div>
-          <div><dt>发布人</dt><dd>{{ current.publisher?.name || '—' }}</dd></div>
-          <div><dt>浏览次数</dt><dd>{{ current.views || 0 }}</dd></div>
+          <div>
+            <dt>颜色</dt>
+            <dd>{{ current.color || '未填写' }}</dd>
+          </div>
+          <div>
+            <dt>保管位置</dt>
+            <dd>{{ current.storage || '未填写' }}</dd>
+          </div>
+          <div>
+            <dt>发布人</dt>
+            <dd>{{ current.publisher?.name || '—' }}</dd>
+          </div>
+          <div>
+            <dt>浏览次数</dt>
+            <dd>{{ current.views || 0 }}</dd>
+          </div>
         </dl>
 
         <section class="review__block">
@@ -108,7 +128,9 @@
         </section>
 
         <section class="review__block review__block--secret">
-          <h3><el-icon><Lock /></el-icon>不公开核验特征</h3>
+          <h3>
+            <el-icon><Lock /></el-icon>不公开核验特征
+          </h3>
           <p>{{ current.secretFeature || '未填写' }}</p>
         </section>
 

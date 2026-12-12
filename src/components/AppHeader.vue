@@ -18,12 +18,7 @@
       </nav>
 
       <div class="header__actions">
-        <router-link
-          v-if="auth.isLoggedIn"
-          to="/mine?tab=notifications"
-          class="header__icon-btn"
-          aria-label="消息通知"
-        >
+        <router-link v-if="auth.isLoggedIn" to="/mine?tab=notifications" class="header__icon-btn" aria-label="消息通知">
           <el-badge :value="notify.unread" :hidden="!notify.unread" :max="99">
             <el-icon :size="19"><Bell /></el-icon>
           </el-badge>
@@ -134,7 +129,9 @@ onMounted(() => {
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--ink-600);
-  transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
 
 .header__link:hover {
@@ -148,7 +145,7 @@ onMounted(() => {
 }
 
 .header__link.is-active::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 14px;
   right: 14px;
@@ -172,7 +169,9 @@ onMounted(() => {
   height: 38px;
   border-radius: 50%;
   color: var(--ink-600);
-  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .header__icon-btn:hover {
@@ -221,7 +220,9 @@ onMounted(() => {
   font-size: var(--text-sm);
   font-weight: 600;
   box-shadow: var(--shadow-brand);
-  transition: transform var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
 
 .header__login:hover {

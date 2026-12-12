@@ -68,7 +68,12 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="categoryDialog" :title="categoryForm.id ? '编辑分类' : '新增分类'" width="420px" destroy-on-close>
+    <el-dialog
+      v-model="categoryDialog"
+      :title="categoryForm.id ? '编辑分类' : '新增分类'"
+      width="420px"
+      destroy-on-close
+    >
       <el-form :model="categoryForm" label-position="top">
         <el-form-item label="分类名称" required>
           <el-input v-model="categoryForm.name" maxlength="12" placeholder="例如：数码配件" />
@@ -83,7 +88,12 @@
       </template>
     </el-dialog>
 
-    <el-dialog v-model="locationDialog" :title="locationForm.id ? '编辑地点' : '新增地点'" width="440px" destroy-on-close>
+    <el-dialog
+      v-model="locationDialog"
+      :title="locationForm.id ? '编辑地点' : '新增地点'"
+      width="440px"
+      destroy-on-close
+    >
       <el-form :model="locationForm" label-position="top">
         <el-form-item label="地点名称" required>
           <el-input v-model="locationForm.name" maxlength="20" placeholder="例如：西区图书馆" />

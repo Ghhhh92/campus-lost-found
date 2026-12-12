@@ -9,7 +9,9 @@
       <li v-for="task in tasks" :key="task">{{ task }}</li>
     </ul>
     <div class="handoff__meta">
-      <span>目标文件：<code>{{ file }}</code></span>
+      <span
+        >目标文件：<code>{{ file }}</code></span
+      >
       <span>验收标准：<code>docs/00-协作规范与分工边界.md</code> 第四节</span>
     </div>
   </div>
@@ -72,7 +74,7 @@ h2 {
 }
 
 .handoff__list li::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 2px;
   top: 9px;

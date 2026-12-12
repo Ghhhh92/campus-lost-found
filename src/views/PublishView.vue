@@ -6,16 +6,14 @@
       <p class="publish__sub">请如实填写拾获信息。公开特征用于失主辨认，核验特征仅值班人员可见。</p>
     </header>
 
-    <el-form
-      ref="formRef"
-      class="publish__form card"
-      :model="form"
-      :rules="rules"
-      label-position="top"
-      @submit.prevent
-    >
+    <el-form ref="formRef" class="publish__form card" :model="form" :rules="rules" label-position="top" @submit.prevent>
       <el-form-item label="物品名称" prop="title">
-        <el-input v-model="form.title" maxlength="30" show-word-limit placeholder="例如：黑色无线耳机（带灰色充电盒）" />
+        <el-input
+          v-model="form.title"
+          maxlength="30"
+          show-word-limit
+          placeholder="例如：黑色无线耳机（带灰色充电盒）"
+        />
       </el-form-item>
 
       <div class="publish__grid">

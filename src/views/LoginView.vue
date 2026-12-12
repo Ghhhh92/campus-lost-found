@@ -6,9 +6,7 @@
       <div class="login__pitch">
         <p class="eyebrow">CAMPUS LOST &amp; FOUND</p>
         <h1>让每一件失物，<br />都能找到回家的路</h1>
-        <p class="login__desc">
-          集中登记、结构化检索、认领核验。把散落在群聊里的信息，变成可以追溯的记录。
-        </p>
+        <p class="login__desc">集中登记、结构化检索、认领核验。把散落在群聊里的信息，变成可以追溯的记录。</p>
 
         <ul class="login__points">
           <li>
@@ -70,14 +68,7 @@
             />
           </el-form-item>
 
-          <el-button
-            type="primary"
-            size="large"
-            round
-            class="login__submit"
-            :loading="auth.loading"
-            @click="submit"
-          >
+          <el-button type="primary" size="large" round class="login__submit" :loading="auth.loading" @click="submit">
             登录
           </el-button>
         </el-form>
@@ -87,13 +78,7 @@
             <span>演示账号</span>
             <span class="demo__tip">点击一键填入</span>
           </div>
-          <button
-            v-for="acc in accounts"
-            :key="acc.account"
-            type="button"
-            class="demo__row"
-            @click="fill(acc)"
-          >
+          <button v-for="acc in accounts" :key="acc.account" type="button" class="demo__row" @click="fill(acc)">
             <span class="demo__avatar" :class="{ 'is-admin': acc.role === 'admin' }">
               {{ acc.name.slice(0, 1) }}
             </span>
@@ -180,7 +165,7 @@ async function submit() {
 }
 
 .login__aside::after {
-  content: "";
+  content: '';
   position: absolute;
   width: 380px;
   height: 380px;
@@ -323,7 +308,9 @@ async function submit() {
   background: transparent;
   cursor: pointer;
   text-align: left;
-  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .demo__row:hover {

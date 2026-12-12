@@ -99,12 +99,7 @@
                 </div>
                 <div class="mine__card-foot">
                   <span class="mine__hint">联系方式：{{ row.contact }}</span>
-                  <el-button
-                    v-if="row.item"
-                    text
-                    type="primary"
-                    @click="router.push(`/items/${row.item.id}`)"
-                  >
+                  <el-button v-if="row.item" text type="primary" @click="router.push(`/items/${row.item.id}`)">
                     查看物品
                   </el-button>
                 </div>
@@ -112,7 +107,9 @@
 
               <template v-else-if="activeTab === 'subscriptions'">
                 <div class="mine__card-head">
-                  <span class="sub-tag" :class="{ 'is-off': !row.enabled }">{{ row.enabled ? '订阅中' : '已停用' }}</span>
+                  <span class="sub-tag" :class="{ 'is-off': !row.enabled }">{{
+                    row.enabled ? '订阅中' : '已停用'
+                  }}</span>
                   <span class="mine__time">{{ row.hitCount || 0 }} 次命中</span>
                 </div>
                 <div class="mine__sub-body">
@@ -160,9 +157,27 @@ const meta = useMetaStore()
 const notify = useNotifyStore()
 
 const tabs = [
-  { key: 'published', label: '我的发布', icon: 'Document', emptyTitle: '还没有发布过招领', emptyDesc: '捡到失物时，可以发布在这里帮助同学找回。' },
-  { key: 'claims', label: '我的认领', icon: 'Stamp', emptyTitle: '还没有认领申请', emptyDesc: '在物品详情页提交认领申请后，进度会显示在这里。' },
-  { key: 'subscriptions', label: '我的订阅', icon: 'Bell', emptyTitle: '还没有保存查询', emptyDesc: '在首页用一句话描述失物并保存，新拾物入库时会提醒你。' },
+  {
+    key: 'published',
+    label: '我的发布',
+    icon: 'Document',
+    emptyTitle: '还没有发布过招领',
+    emptyDesc: '捡到失物时，可以发布在这里帮助同学找回。',
+  },
+  {
+    key: 'claims',
+    label: '我的认领',
+    icon: 'Stamp',
+    emptyTitle: '还没有认领申请',
+    emptyDesc: '在物品详情页提交认领申请后，进度会显示在这里。',
+  },
+  {
+    key: 'subscriptions',
+    label: '我的订阅',
+    icon: 'Bell',
+    emptyTitle: '还没有保存查询',
+    emptyDesc: '在首页用一句话描述失物并保存，新拾物入库时会提醒你。',
+  },
   { key: 'notifications', label: '消息通知', icon: 'ChatDotRound', emptyTitle: '还没有消息', emptyDesc: '' },
 ]
 
@@ -326,7 +341,9 @@ onMounted(async () => {
   color: var(--ink-500);
   font-size: var(--text-base);
   cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .mine__tab:hover {

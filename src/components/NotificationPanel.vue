@@ -20,12 +20,7 @@
 
     <ul v-else class="notification-panel__list">
       <li v-for="n in notify.list" :key="n.id">
-        <button
-          type="button"
-          class="notification-panel__item"
-          :class="{ 'is-unread': !n.read }"
-          @click="open(n)"
-        >
+        <button type="button" class="notification-panel__item" :class="{ 'is-unread': !n.read }" @click="open(n)">
           <span class="notification-panel__dot" aria-hidden="true"></span>
           <span class="notification-panel__content">
             <span class="notification-panel__title">{{ n.title }}</span>
@@ -103,7 +98,9 @@ onMounted(() => notify.load())
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .notification-panel__item:hover {
