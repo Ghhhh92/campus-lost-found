@@ -29,10 +29,12 @@
               <template #default="{ row }">{{ row.en || '—' }}</template>
             </el-table-column>
             <el-table-column prop="itemCount" label="关联物品" width="100" />
-            <el-table-column label="操作" width="140">
+            <el-table-column label="操作" width="150">
               <template #default="{ row }">
-                <el-button text type="primary" @click="openCategory(row)">编辑</el-button>
-                <el-button text type="danger" @click="removeCategory(row)">删除</el-button>
+                <div class="dict-actions">
+                  <el-button text type="primary" @click="openCategory(row)">编辑</el-button>
+                  <el-button text type="danger" @click="removeCategory(row)">删除</el-button>
+                </div>
               </template>
             </el-table-column>
           </el-table>
@@ -57,10 +59,12 @@
               </template>
             </el-table-column>
             <el-table-column prop="itemCount" label="关联物品" width="100" />
-            <el-table-column label="操作" width="140">
+            <el-table-column label="操作" width="150">
               <template #default="{ row }">
-                <el-button text type="primary" @click="openLocation(row)">编辑</el-button>
-                <el-button text type="danger" @click="removeLocation(row)">删除</el-button>
+                <div class="dict-actions">
+                  <el-button text type="primary" @click="openLocation(row)">编辑</el-button>
+                  <el-button text type="danger" @click="removeLocation(row)">删除</el-button>
+                </div>
               </template>
             </el-table-column>
           </el-table>
@@ -299,6 +303,20 @@ onMounted(async () => {
   width: 12px;
   height: 12px;
   border-radius: 4px;
+}
+
+.dict-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dict-actions :deep(.el-button) {
+  margin-left: 0;
+}
+
+.dict-actions :deep(.el-button + .el-button) {
+  margin-left: 0;
 }
 
 .dict-aliases {

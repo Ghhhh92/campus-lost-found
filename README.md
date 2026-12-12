@@ -31,6 +31,10 @@ npm run build        # 产物在 dist/
 npm run preview      # 预览构建产物
 npm run mock:gen     # 重新生成 50 条初始化数据
 npm run test:parser  # 一句话寻物解析的回归测试
+npm run lint         # ESLint 检查
+npm run format:check # Prettier 格式校验
+npm run typecheck    # TypeScript 类型检查（checkJs）
+npm run screenshot   # 用本机 Chrome 重新生成 docs/screenshots 下的截图
 ```
 
 ## 演示账号
@@ -83,6 +87,23 @@ src/
 - [x] 个人中心与消息面板（我的发布 / 认领 / 订阅 / 消息）
 - [x] 管理后台四页（工作台、信息审核、认领审核、字典维护）
 - [ ] 部署包与演示视频（待录制）
+
+## 界面截图
+
+截图位于 `docs/screenshots/`，由 `npm run screenshot` 在本机 Chrome 中自动生成（需先启动 `npm run dev`）。
+
+| 文件                     | 页面                 |
+| ------------------------ | -------------------- |
+| `01-首页-桌面.png`       | 首页 · 桌面端        |
+| `02-物品详情-桌面.png`   | 物品详情 · 桌面端    |
+| `03-登录-桌面.png`       | 登录 · 桌面端        |
+| `04-首页-移动端.png`     | 首页 · 移动端        |
+| `05-发布拾得物-桌面.png` | 发布拾得物表单       |
+| `06-个人中心-桌面.png`   | 个人中心（我的发布） |
+| `07-后台工作台-桌面.png` | 管理后台 · 工作台    |
+| `08-信息审核-桌面.png`   | 管理后台 · 信息审核  |
+| `09-认领审核-桌面.png`   | 管理后台 · 认领审核  |
+| `10-字典维护-桌面.png`   | 管理后台 · 字典维护  |
 
 ## 文档
 
