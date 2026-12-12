@@ -29,6 +29,7 @@ npm install
 npm run dev          # http://localhost:5173
 npm run build        # 产物在 dist/
 npm run preview      # 预览构建产物
+npm run demo         # 构建并启动演示服务器（http://localhost:4173）
 npm run mock:gen     # 重新生成 50 条初始化数据
 npm run test:parser  # 一句话寻物解析的回归测试
 npm run lint         # ESLint 检查
