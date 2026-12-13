@@ -250,7 +250,7 @@ function createItem(ctx) {
     throw new ApiError(400, '公开描述至少 10 个字，便于失主判断')
   if (!secretFeature || String(secretFeature).trim().length < 4)
     throw new ApiError(400, '请填写至少一项不公开的核验特征')
-  if (images.length > 3) throw new ApiError(400, '最多上传 3 张图片')
+  if (images.length > 2) throw new ApiError(400, '最多上传 2 张图片')
 
   const mapPointValue =
     mapPoint && Number.isFinite(Number(mapPoint.x)) && Number.isFinite(Number(mapPoint.y))
