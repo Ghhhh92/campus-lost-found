@@ -1,9 +1,11 @@
 <template>
   <div class="publish container">
     <header class="publish__head">
-      <p class="publish__kicker">拾金不昧 · 让失物早点回家</p>
+      <p class="publish__kicker">浙商大 · 拾金不昧，让失物早点回家</p>
       <h1>发布招领信息</h1>
-      <p class="publish__sub">请如实填写拾获信息。公开特征用于失主辨认，核验特征仅值班人员可见。</p>
+      <p class="publish__sub">
+        浙江工商大学下沙校区。请如实填写拾获信息。公开特征用于失主辨认，核验特征仅值班人员可见。
+      </p>
     </header>
 
     <nav class="publish__steps" aria-label="发布步骤">
@@ -56,9 +58,20 @@
 
           <div class="publish__grid">
             <el-form-item label="拾获地点" prop="locationId">
-              <el-select v-model="form.locationId" placeholder="选择地点" class="publish__full">
-                <el-option v-for="l in meta.locations" :key="l.id" :label="l.name" :value="l.id" />
-              </el-select>
+              <div class="publish-location">
+                <el-select v-model="form.locationId" placeholder="选择地点" class="publish__full">
+                  <el-option v-for="l in meta.locations" :key="l.id" :label="l.name" :value="l.id" />
+                </el-select>
+                <button class="publish-location__map" type="button" @click="openMapPicker">
+                  <el-icon><Location /></el-icon>
+                  地图选点
+                </button>
+              </div>
+              <p v-if="form.mapPoint" class="publish-location__picked">
+                <el-icon><LocationFilled /></el-icon>
+                <span>地图位置：{{ form.mapLandmark }}</span>
+                <button type="button" @click="openMapPicker">重新选点</button>
+              </p>
             </el-form-item>
 
             <el-form-item label="拾获时间" prop="foundAt">
@@ -153,6 +166,15 @@
               <h3>当前保管位置</h3>
               <p>{{ form.storage || '未填写' }}</p>
             </section>
+            <section v-if="form.mapPoint" class="review-block">
+              <h3>地图位置</h3>
+              <p>
+                {{ form.mapLandmark }}<br />
+                <span class="review-coord"
+                  >坐标 {{ form.mapPoint.x.toFixed(1) }}% · {{ form.mapPoint.y.toFixed(1) }}%</span
+                >
+              </p>
+            </section>
             <section class="review-block">
               <h3>物品颜色</h3>
               <p>{{ form.color || '未填写' }}</p>
@@ -218,14 +240,24 @@
         </section>
       </aside>
     </div>
+
+    <MapPickerModal
+      :open="mapPickerOpen"
+      :initial-point="form.mapPoint"
+      :initial-location-id="form.locationId"
+      :locations="meta.locations"
+      @close="mapPickerOpen = false"
+      @confirm="applyMapPoint"
+    />
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import ImageUploader from '@/components/ImageUploader.vue'
+import MapPickerModal from '@/components/map/MapPickerModal.vue'
 import { itemApi } from '@/api'
 import { useMetaStore } from '@/stores'
 
@@ -235,6 +267,7 @@ const meta = useMetaStore()
 const formRef = ref(null)
 const submitting = ref(false)
 const step = ref(0)
+const mapPickerOpen = ref(false)
 
 const steps = [
   { title: '基本信息', desc: '物品、地点与时间' },
@@ -249,6 +282,8 @@ const emptyForm = () => ({
   category: '',
   color: '',
   locationId: '',
+  mapPoint: null,
+  mapLandmark: '',
   foundAt: '',
   images: [],
   description: '',
@@ -353,8 +388,24 @@ async function submit() {
 
 function reset() {
   Object.assign(form, emptyForm())
+  mapPickerOpen.value = false
   step.value = 0
   formRef.value?.clearValidate()
+}
+
+function openMapPicker() {
+  mapPickerOpen.value = true
+}
+
+function applyMapPoint(selection) {
+  form.mapPoint = { ...selection.point }
+  form.mapLandmark = selection.landmark
+  form.locationId = selection.locationId
+  mapPickerOpen.value = false
+  nextTick(() => {
+    formRef.value?.validateField('locationId').catch(() => {})
+  })
+  ElMessage.success(`已回填「${selection.landmark}」附近`)
 }
 
 onMounted(() => {
@@ -505,6 +556,81 @@ onMounted(() => {
 
 .publish__full {
   width: 100%;
+}
+
+.publish-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.publish-location .el-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.publish-location__map {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.publish-location__map:hover {
+  border-color: var(--brand-300);
+  background: var(--brand-100);
+  transform: translateY(-1px);
+}
+
+.publish-location__map .el-icon {
+  font-size: 15px;
+}
+
+.publish-location__picked {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  margin: 7px 0 0;
+  color: var(--brand-700);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.publish-location__picked .el-icon {
+  font-size: 13px;
+}
+
+.publish-location__picked button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-600);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.review-coord {
+  color: var(--ink-400);
+  font-size: 11px;
 }
 
 .publish__field-tip {
@@ -780,6 +906,16 @@ onMounted(() => {
   .publish__grid {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .publish-location {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .publish-location__map {
+    width: 100%;
+    justify-content: center;
   }
 
   .publish__steps {

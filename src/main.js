@@ -5,9 +5,11 @@ import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 import 'element-plus/dist/index.css'
+import 'leaflet/dist/leaflet.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/element.css'
+import './styles/map-theme.css'
 
 import App from './App.vue'
 import router from './router'

@@ -27,7 +27,7 @@
 
         <el-dropdown v-if="auth.isLoggedIn" trigger="click" @command="onCommand">
           <button class="header__user" type="button">
-            <span class="header__avatar" :style="{ background: auth.user?.avatarTone || '#166b57' }">
+            <span class="header__avatar" :style="{ background: auth.user?.avatarTone || '#124a86' }">
               {{ auth.user?.name?.slice(0, 1) }}
             </span>
             <span class="header__user-name">{{ auth.user?.name }}</span>
@@ -63,6 +63,7 @@ const notify = useNotifyStore()
 
 const links = computed(() => [
   { to: '/', label: '失物招领', match: 'home' },
+  { to: '/map', label: '拾物地图', match: 'map' },
   { to: '/publish', label: '发布招领', match: 'publish' },
   { to: '/mine', label: '个人中心', match: 'mine' },
 ])
@@ -104,6 +105,17 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid rgba(226, 233, 229, 0.9);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--zjsu-blue-600), var(--zjsu-olive-500));
+  pointer-events: none;
 }
 
 .header__inner {

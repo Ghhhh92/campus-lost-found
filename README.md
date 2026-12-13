@@ -1,6 +1,6 @@
 # 拾光 · 校园失物招领平台
 
-面向本校一个校区的失物招领 Web 应用。把分散在班级群、公告栏里的失物信息收拢到一处：
+面向浙江工商大学下沙校区的失物招领 Web 应用。把分散在班级群、公告栏里的失物信息收拢到一处：
 按地点、时间、特征检索，在线提交认领，由值班人员核验后交还。
 
 > 课程：《Web 前端开发技术与 UI 设计》期末项目
@@ -10,15 +10,17 @@
 
 ## 技术栈
 
-| 层次 | 选型                                                |
-| ---- | --------------------------------------------------- |
-| 框架 | Vue 3.5（Composition API + `<script setup>`）       |
-| 构建 | Vite 8                                              |
-| 路由 | Vue Router（history 模式，含登录与角色守卫）        |
-| 状态 | Pinia（auth / meta / notify）                       |
-| 请求 | Axios（自定义 adapter 接入 Mock，可一行切真实后端） |
-| UI   | Element Plus（深度主题定制）+ 自研设计令牌          |
-| 数据 | 本地 JSON 种子 + localStorage 持久化，可复现        |
+| 层次 | 选型                                                                    |
+| ---- | ----------------------------------------------------------------------- |
+| 框架 | Vue 3.5（Composition API + `<script setup>`）                           |
+| 构建 | Vite 8                                                                  |
+| 路由 | Vue Router（history 模式，含登录与角色守卫）                            |
+| 状态 | Pinia（auth / meta / notify）                                           |
+| 请求 | Axios（自定义 adapter 接入 Mock，可一行切真实后端）；地图页用原生 fetch |
+| 地图 | Leaflet 1.9 + 浙江工商大学下沙校区官方示意图                            |
+| 共享 | 原生 Node.js HTTP 服务（零额外依赖），JSON 文件持久化                   |
+| UI   | Element Plus（深度主题定制）+ 自研设计令牌                              |
+| 数据 | 本地 JSON 种子 + localStorage 持久化，可复现                            |
 
 ## 快速开始
 
@@ -26,10 +28,11 @@
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
+npm run server       # 共享后端 + 地图接口（http://localhost:5174）
+npm run dev          # 开发服务器（http://localhost:5173，/api 代理到 5174）
 npm run build        # 产物在 dist/
-npm run preview      # 预览构建产物
-npm run demo         # 构建并启动演示服务器（http://localhost:4173）
+npm run demo         # 构建并启动共享演示服务（http://localhost:5174）
+npm run serve        # 纯静态预览（http://localhost:4173，无共享 API）
 npm run mock:gen     # 重新生成 50 条初始化数据
 npm run test:parser  # 一句话寻物解析的回归测试
 npm run lint         # ESLint 检查
@@ -37,6 +40,10 @@ npm run format:check # Prettier 格式校验
 npm run typecheck    # TypeScript 类型检查（checkJs）
 npm run screenshot   # 用本机 Chrome 重新生成 docs/screenshots 下的截图
 ```
+
+地图页的共享模式需要 `npm run server` 或 `npm run demo` 在运行；只开 `npm run dev` 时，地图会自动回退到本机种子数据，仍可演示选点和表单，但其他同学看不到新增标注。
+
+普通发布页的“拾获地点”支持 **地图选点回填**：点“地图选点”打开校园地图，选点后自动匹配最近地标并回填地点下拉框，同时保存精确坐标 `mapPoint`，可再次打开调整。
 
 ## 演示账号
 
@@ -54,16 +61,22 @@ npm run screenshot   # 用本机 Chrome 重新生成 docs/screenshots 下的截�
 
 ```
 public/items/       # 30 张统一风格的物品静物图
+public/map/         # 浙江工商大学下沙校区示意图底图
+server/
+├── shared-server.mjs # 零依赖静态站点 + 地图共享 API
+└── data/             # 共享标注数据（首次启动自动生成）
 src/
-├── api/            # Axios 封装与接口集合（页面只依赖这一层）
-├── components/     # 公共组件（卡片、状态标签、静物图、空状态、消息面板）
+├── api/            # Axios 封装与接口集合（页面只依赖这一层）；地图 fetch 封装
+├── components/     # 公共组件；map/ 下为地图页专用组件
 ├── constants/      # 状态字典、角色、分页等业务常量
+├── data/           # 地图分类、地图种子数据
+├── features/map/   # 地图共享数据层（含后端离线回退）
 ├── layouts/        # 学生端 / 管理端布局
 ├── mock/           # Mock 数据、接口处理器、订阅匹配、localStorage 持久化
 ├── router/         # 路由表与权限守卫
 ├── stores/         # Pinia：auth / meta / notify
-├── styles/         # 设计令牌、基础样式、Element Plus 主题覆盖
-├── utils/          # 格式化、一句话寻物解析器
+├── styles/         # 设计令牌、基础样式、Element Plus 主题覆盖、地图主题
+├── utils/          # 格式化、一句话寻物解析器、地图格式化
 └── views/          # 页面
 ```
 
@@ -74,11 +87,22 @@ src/
 - 种子数据带基准日，读取时会整体平移到"今天"，保证任何时候演示"昨天下午"都能对上。
 - 所有人物、学号、事件均为虚构，仅用于课程演示。
 
+## 拾物地图与共享后端
+
+`/map` 是并入主站的校园拾物地图：点击地图选点、填写拾物信息、按分类色展示图钉，清单与地图联动。底图来自浙江工商大学校园建设处《下沙校区校园总体规划修编（征求意见稿）》第 7 页，仅作课程演示。
+
+- **共享模式**：启动 `npm run server` 或 `npm run demo` 后，地图读写 `server/data/map-items.json`，所有访问同一地址的同学看到同一份标注。
+- **局域网访问**：服务启动时终端会打印 `http://<局域网IP>:5174`，同一 Wi-Fi 下的同学直接打开这个地址即可。
+- **离线回退**：只启动 `npm run dev`、后端未运行时，地图自动回退到 12 条本机种子数据；刷新后新增标注不会保留，也不会同步给其他人。
+- **数据重置**：停止服务后删除 `server/data/map-items.json`，再次启动会自动生成 12 条初始数据。
+- **演示边界**：这是课程演示用的轻量共享后端，没有账号权限与内容审核，请勿填写真实学号、手机号等敏感信息。
+
 ## 已实现 / 待实现
 
 按小组分工，当前仓库状态如下（详见 `docs/00-协作规范与分工边界.md`）：
 
 - [x] 工程脚手架、设计令牌、Element Plus 主题
+- [x] 浙江工商大学校园识别层（宝石蓝/橄榄色校色、校名、校训、下沙校区文案）
 - [x] 路由、登录与角色权限
 - [x] 首页列表、多条件筛选、排序、分页、骨架屏与空状态
 - [x] A3 一句话寻物解析、条件可编辑、订阅保存
@@ -110,6 +134,8 @@ src/
 | `10-字典维护-桌面.png`   | 管理后台 · 字典维护   |
 | `11-A3解析-桌面.png`     | 首页 · 一句话解析结果 |
 | `12-首页筛选-桌面.png`   | 首页 · 筛选与列表     |
+| `13-拾物地图-桌面.png`   | 拾物地图 · 桌面端     |
+| `14-拾物地图-移动端.png` | 拾物地图 · 移动端     |
 
 ## 文档
 

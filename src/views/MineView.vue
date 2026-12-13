@@ -2,14 +2,14 @@
   <div class="mine container">
     <header class="mine__profile card">
       <div class="mine__identity">
-        <span class="mine__avatar" :style="{ background: auth.user?.avatarTone || '#166b57' }">
+        <span class="mine__avatar" :style="{ background: auth.user?.avatarTone || '#124a86' }">
           {{ auth.user?.name?.slice(0, 1) || '我' }}
         </span>
         <div>
-          <p class="mine__kicker">MY SPACE · 个人中心</p>
+          <p class="mine__kicker">ZJSU · 我的商大</p>
           <h1>{{ auth.user?.name || '我的失物招领' }}</h1>
           <p v-if="auth.user" class="mine__sub">
-            {{ auth.user.college }} · {{ auth.user.grade }} · 学号 {{ auth.user.studentNo }}
+            浙江工商大学 · {{ auth.user.college }} · {{ auth.user.grade }} · 学号 {{ auth.user.studentNo }}
           </p>
         </div>
       </div>

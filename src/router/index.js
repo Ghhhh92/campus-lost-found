@@ -13,6 +13,12 @@ const routes = [
         meta: { title: '失物招领' },
       },
       {
+        path: 'map',
+        name: 'map',
+        component: () => import('@/views/MapView.vue'),
+        meta: { title: '拾物地图' },
+      },
+      {
         path: 'items/:id',
         name: 'item-detail',
         component: () => import('@/views/ItemDetailView.vue'),
@@ -107,7 +113,7 @@ router.beforeEach((to) => {
 })
 
 router.afterEach((to) => {
-  const base = '拾光 · 校园失物招领'
+  const base = '拾光 · 浙江工商大学校园失物招领'
   document.title = to.meta.title ? `${to.meta.title} | ${base}` : base
 })
 

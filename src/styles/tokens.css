@@ -15,6 +15,19 @@
   --brand-700: #0f5646;
   --brand-800: #0b4337;
 
+  /* 学校识别色：取浙江工商大学校徽标准色“宝石蓝 + 橄榄色”，
+     只用于品牌标识、页头页脚与首页局部识别元素，不替代拾光原有的松墨绿主色 */
+  --zjsu-blue-50: #eef4fb;
+  --zjsu-blue-100: #d9e6f6;
+  --zjsu-blue-200: #b4cdea;
+  --zjsu-blue-500: #2b5f9e;
+  --zjsu-blue-600: #124a86;
+  --zjsu-blue-700: #0d3b6b;
+  --zjsu-olive-50: #f4f6e8;
+  --zjsu-olive-100: #e4e9c6;
+  --zjsu-olive-500: #8a9a3b;
+  --zjsu-olive-600: #6f7d2d;
+
   /* 辅助色：琥珀，用于待处理、待审核等需要被看见的状态 */
   --accent-50: #fdf4e3;
   --accent-100: #fae7c4;

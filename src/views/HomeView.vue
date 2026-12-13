@@ -4,13 +4,17 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow">SHIGUANG · CAMPUS LOST &amp; FOUND</p>
+          <p class="eyebrow hero__eyebrow">
+            <span class="hero__seal">ZJSU</span>
+            浙江工商大学 · CAMPUS LOST &amp; FOUND
+          </p>
           <h1 class="hero__title">
             丢了的东西，<br />
-            <em>也许正被人好好保管</em>
+            <em>也许正被商大好好保管</em>
           </h1>
           <p class="hero__sub">
-            把散落在群聊和公告栏里的失物信息收拢到一处。用一句话描述你丢失的经过， 系统会帮你翻出最像的那几件。
+            在浙商大，把散落在群聊和公告栏里的失物信息收拢到一处。用一句话描述你丢失的经过，
+            系统会帮你翻出最像的那几件。
           </p>
 
           <form class="search" role="search" @submit.prevent="onSearch">
@@ -21,7 +25,7 @@
               class="search__input"
               type="search"
               aria-label="用一句话描述你丢失的物品"
-              placeholder="试试：昨天下午在二教丢了深色耳机"
+              placeholder="试试：昨天下午在图书馆丢了校园卡"
               autocomplete="off"
             />
             <button class="search__btn" type="submit">帮我找</button>
@@ -45,7 +49,7 @@
             </li>
             <li>
               <strong class="numeric">{{ meta.locations.length || 6 }}</strong>
-              <span>个线下服务点</span>
+              <span>个校园服务点</span>
             </li>
           </ul>
         </div>
@@ -140,10 +144,10 @@
     <section class="container catalog">
       <div class="catalog__head">
         <div>
-          <p class="catalog__eyebrow">LOST &amp; FOUND ARCHIVE</p>
-          <h2>校园里的拾物档案</h2>
+          <p class="catalog__eyebrow">ZJSU LOST &amp; FOUND ARCHIVE</p>
+          <h2>商大校园里的拾物档案</h2>
         </div>
-        <p class="catalog__note">按分类浏览，或直接用上方一句话搜索</p>
+        <p class="catalog__note">下沙校区 · 按分类浏览，或直接用上方一句话搜索</p>
       </div>
 
       <div class="catalog__categories" role="tablist" aria-label="按分类筛选">
@@ -689,8 +693,8 @@ onBeforeUnmount(() => clearTimeout(parseTimer))
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(1200px 520px at 12% -10%, rgba(22, 107, 87, 0.11), transparent 60%),
-    radial-gradient(800px 400px at 92% 0%, rgba(232, 174, 82, 0.15), transparent 55%),
+    radial-gradient(1200px 520px at 12% -10%, rgba(18, 74, 134, 0.12), transparent 60%),
+    radial-gradient(800px 400px at 92% 0%, rgba(138, 154, 59, 0.16), transparent 55%),
     linear-gradient(180deg, #fbfcfb 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--line);
   padding: var(--space-16) 0 var(--space-12);
@@ -701,8 +705,8 @@ onBeforeUnmount(() => clearTimeout(parseTimer))
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(22, 107, 87, 0.042) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22, 107, 87, 0.042) 1px, transparent 1px);
+    linear-gradient(rgba(18, 74, 134, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 74, 134, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 78%);
   pointer-events: none;
@@ -715,9 +719,31 @@ onBeforeUnmount(() => clearTimeout(parseTimer))
   right: 4%;
   width: 46%;
   height: 170%;
-  background: linear-gradient(102deg, transparent 32%, rgba(232, 174, 82, 0.09) 48%, transparent 66%);
+  background: linear-gradient(102deg, transparent 32%, rgba(138, 154, 59, 0.1) 48%, transparent 66%);
   transform: rotate(-6deg);
   pointer-events: none;
+}
+
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--zjsu-blue-700);
+  letter-spacing: 0.1em;
+}
+
+.hero__seal {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--zjsu-blue-600);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 10px rgba(18, 74, 134, 0.18);
 }
 
 .hero__inner {
@@ -751,7 +777,7 @@ onBeforeUnmount(() => clearTimeout(parseTimer))
   right: 0;
   bottom: 4px;
   height: 10px;
-  background: linear-gradient(90deg, rgba(232, 174, 82, 0.35), rgba(232, 174, 82, 0));
+  background: linear-gradient(90deg, rgba(138, 154, 59, 0.32), rgba(138, 154, 59, 0));
   z-index: -1;
   border-radius: 4px;
 }
@@ -783,12 +809,12 @@ onBeforeUnmount(() => clearTimeout(parseTimer))
 .search:focus-within {
   border-color: var(--brand-300);
   box-shadow:
-    0 0 0 4px rgba(22, 107, 87, 0.08),
+    0 0 0 4px rgba(18, 74, 134, 0.1),
     var(--shadow-md);
 }
 
 .search__icon {
-  color: var(--accent-500);
+  color: var(--zjsu-blue-500);
   flex: none;
 }
 
@@ -1233,7 +1259,7 @@ onBeforeUnmount(() => clearTimeout(parseTimer))
 
 .catalog__eyebrow {
   margin: 0 0 6px;
-  color: var(--brand-600);
+  color: var(--zjsu-blue-600);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;

@@ -26,6 +26,7 @@ const notify = useNotifyStore()
 
 const tabs = computed(() => [
   { to: '/', label: '首页', icon: 'HomeFilled', match: 'home' },
+  { to: '/map', label: '地图', icon: 'MapLocation', match: 'map' },
   { to: '/publish', label: '发布', icon: 'CirclePlusFilled', match: 'publish' },
   { to: '/mine?tab=notifications', label: '消息', icon: 'ChatDotRound', match: 'mine', badge: true },
   {
@@ -57,7 +58,7 @@ function isActive(item) {
     height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);

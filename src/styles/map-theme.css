@@ -1,0 +1,41 @@
+/* 地图页主题：只在 /map 路由挂载，避免影响旧页面的设计令牌 */
+body.map-route {
+  --paper: #f3eee1;
+  --paper-deep: #eae3d2;
+  --paper-light: #fbf7ec;
+  --card: #fffdf7;
+  --ink: #183f36;
+  --ink-soft: #34554a;
+  --muted: #768078;
+  --line: rgba(24, 63, 54, 0.13);
+  --line-strong: rgba(24, 63, 54, 0.24);
+  --green: #255f4c;
+  --green-dark: #173f36;
+  --green-soft: #e2ede7;
+  --amber: #d99a3d;
+  --amber-dark: #a96818;
+  --amber-soft: #f8e9cc;
+  --blue: #2f5f8a;
+  --olive: #8a9a3b;
+  --red: #b65c3a;
+  --shadow-sm: 0 8px 22px rgba(35, 52, 42, 0.07);
+  --shadow-md: 0 22px 55px rgba(35, 52, 42, 0.12);
+  --shadow-lg: 0 36px 80px rgba(24, 63, 54, 0.18);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --font-sans: 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  background: var(--paper);
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+/* Leaflet 的容器默认会撑开横向滚动，地图页统一裁掉 */
+body.map-route .leaflet-container {
+  overflow: hidden;
+  background: #efeddf;
+}

@@ -2,7 +2,7 @@
   <div class="detail">
     <div class="container">
       <nav class="crumbs" aria-label="面包屑">
-        <router-link to="/">失物招领</router-link>
+        <router-link to="/">浙商大失物招领</router-link>
         <el-icon :size="12"><ArrowRight /></el-icon>
         <span>{{ item?.categoryName || '物品详情' }}</span>
       </nav>
@@ -34,7 +34,7 @@
               <ItemIllustration v-else :category="item.category" :color="item.categoryColor" />
               <StatusTag :status="item.status" class="detail__status" />
             </div>
-            <p v-if="activeImage" class="detail__caption">演示数据 · 图片为虚构静物素材</p>
+            <p v-if="activeImage" class="detail__caption">浙江工商大学 · 演示数据 · 图片为虚构静物素材</p>
 
             <div v-if="item.images?.length > 1" class="detail__thumbs">
               <button
@@ -66,7 +66,7 @@
             <div class="detail__head">
               <div class="detail__kicker">
                 <p class="detail__cat" :style="{ color: item.categoryColor }">{{ item.categoryName }}</p>
-                <span v-if="archiveNo" class="detail__archive numeric">档案编号 {{ archiveNo }}</span>
+                <span v-if="archiveNo" class="detail__archive numeric">ZJSU · 档案 {{ archiveNo }}</span>
               </div>
               <h1 class="detail__title">{{ item.title }}</h1>
               <p class="detail__sub">
@@ -80,7 +80,12 @@
                 <dt>
                   <el-icon><LocationInformation /></el-icon>拾获地点
                 </dt>
-                <dd>{{ item.locationName }}</dd>
+                <dd>
+                  {{ item.locationName }}
+                  <span v-if="item.mapPoint" class="fact__map">
+                    地图定位：{{ item.mapLandmark || '已标记精确位置' }}
+                  </span>
+                </dd>
               </div>
               <div class="fact">
                 <dt>
@@ -564,6 +569,14 @@ async function copyLink() {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-800);
+}
+
+.fact__map {
+  display: block;
+  margin-top: 3px;
+  color: var(--brand-600);
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .block {

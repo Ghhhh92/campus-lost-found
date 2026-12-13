@@ -3,13 +3,13 @@
     <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
       <rect width="40" height="40" rx="12" fill="currentColor" />
       <circle cx="18" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2.5" />
-      <circle cx="18" cy="18" r="2.4" fill="#e8ae52" />
+      <circle cx="18" cy="18" r="2.4" fill="#8a9a3b" />
       <path d="M23.2 23.2 29.2 29.2" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
-      <path d="M28.4 9.4v3.4M26.7 11.1h3.4" stroke="#f0c274" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M28.4 9.4v3.4M26.7 11.1h3.4" stroke="#c8d49a" stroke-width="1.4" stroke-linecap="round" />
     </svg>
     <span v-if="!compact" class="brand__text">
       <strong>拾光</strong>
-      <em>校园失物招领</em>
+      <em>浙商大 · 失物招领</em>
     </span>
   </span>
 </template>
@@ -33,7 +33,8 @@ defineProps({
   width: 38px;
   height: 38px;
   flex: none;
-  filter: drop-shadow(0 6px 10px rgba(22, 107, 87, 0.18));
+  color: var(--zjsu-blue-600);
+  filter: drop-shadow(0 6px 10px rgba(18, 74, 134, 0.18));
 }
 
 .brand__text {
@@ -64,6 +65,11 @@ defineProps({
 
 .brand--light .brand__text strong {
   color: #fff;
+}
+
+.brand--light .brand__mark {
+  color: var(--zjsu-blue-100);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
 }
 
 .brand--light .brand__text em {

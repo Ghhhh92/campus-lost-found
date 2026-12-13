@@ -142,6 +142,13 @@ async function goto(cdp, url, settle = 1400) {
   const loaded = cdp.once('Page.loadEventFired')
   await cdp.send('Page.navigate', { url })
   await Promise.race([loaded, sleep(15000)])
+  await waitFor(async () => {
+    const result = await cdp.send('Runtime.evaluate', {
+      expression: `Boolean(document.querySelector('#app')?.children.length)`,
+      returnByValue: true,
+    })
+    return result.result.value
+  })
   await cdp.send('Runtime.evaluate', {
     expression: 'document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true',
     awaitPromise: true,
@@ -166,21 +173,25 @@ async function freezeAnimations(cdp) {
 
 async function primeLazyImages(cdp) {
   await cdp.send('Runtime.evaluate', {
-    expression: `(() => {
+    expression: `(async () => {
       document.documentElement.style.scrollBehavior = 'auto'
       document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager' })
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
+      const step = Math.max(480, Math.floor(window.innerHeight * 0.8))
+      for (let y = 0; y < document.body.scrollHeight; y += step) {
+        window.scrollTo(0, y)
+        await new Promise((resolve) => setTimeout(resolve, 140))
+      }
+      window.scrollTo(0, document.body.scrollHeight)
+      const start = Date.now()
+      while (Date.now() - start < 9000) {
+        const images = Array.from(document.images)
+        if (images.length && images.every((img) => img.complete)) break
+        await new Promise((resolve) => setTimeout(resolve, 150))
+      }
+      window.scrollTo(0, 0)
       return true
     })()`,
-    returnByValue: true,
-  })
-  await sleep(900)
-  await cdp.send('Runtime.evaluate', {
-    expression: `(() => {
-      document.documentElement.style.scrollBehavior = 'auto'
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      return true
-    })()`,
+    awaitPromise: true,
     returnByValue: true,
   })
   await sleep(400)
@@ -252,6 +263,8 @@ async function main() {
       })()`,
       waitAfter: 1200,
     },
+    { file: '13-拾物地图-桌面.png', path: '/map' },
+    { file: '14-拾物地图-移动端.png', path: '/map', device: MOBILE, viewport: true },
   ]
 
   const userDataDir = path.join(os.tmpdir(), `shiguang-shot-${Date.now()}`)

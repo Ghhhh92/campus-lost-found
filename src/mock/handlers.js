@@ -232,6 +232,8 @@ function createItem(ctx) {
     category,
     color,
     locationId,
+    mapPoint = null,
+    mapLandmark = '',
     foundAt,
     description,
     publicFeatures = [],
@@ -250,6 +252,11 @@ function createItem(ctx) {
     throw new ApiError(400, '请填写至少一项不公开的核验特征')
   if (images.length > 3) throw new ApiError(400, '最多上传 3 张图片')
 
+  const mapPointValue =
+    mapPoint && Number.isFinite(Number(mapPoint.x)) && Number.isFinite(Number(mapPoint.y))
+      ? { x: Number(mapPoint.x), y: Number(mapPoint.y) }
+      : null
+
   const id = `LF${today()}${String(db.items.length + 1).padStart(3, '0')}`
   const item = {
     id,
@@ -257,6 +264,8 @@ function createItem(ctx) {
     category,
     color: color || '',
     locationId,
+    mapPoint: mapPointValue,
+    mapLandmark: String(mapLandmark || '').trim(),
     foundAt,
     description: String(description).trim(),
     publicFeatures: publicFeatures.filter(Boolean).slice(0, 6),

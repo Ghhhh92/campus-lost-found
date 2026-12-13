@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "demo": "vite build && node scripts/serve-dist.mjs",
+    "demo": "vite build && node server/shared-server.mjs",
+    "server": "node server/shared-server.mjs",
     "serve": "node scripts/serve-dist.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -27,6 +28,7 @@
     "@element-plus/icons-vue": "^2.3.2",
     "axios": "^1.22.0",
     "element-plus": "^2.14.9",
+    "leaflet": "^1.9.4",
     "pinia": "^4.1.0",
     "vue": "^3.5.47",
     "vue-router": "^5.7.0"

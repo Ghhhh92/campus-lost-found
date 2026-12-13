@@ -4,7 +4,8 @@
       <router-link to="/"><BrandMark /></router-link>
 
       <div class="login__pitch">
-        <p class="eyebrow">CAMPUS LOST &amp; FOUND</p>
+        <p class="login__school">浙江工商大学 · 下沙校区 <span>诚毅勤朴</span></p>
+        <p class="eyebrow">ZJSU · CAMPUS LOST &amp; FOUND</p>
         <h1>让每一件失物，<br />都能找到回家的路</h1>
         <p class="login__desc">集中登记、结构化检索、认领核验。把散落在群聊里的信息，变成可以追溯的记录。</p>
 
@@ -49,7 +50,7 @@
 
       <blockquote class="login__quote">
         “上周三丢的校园卡，第二天就在二教服务台找到了。登记信息比在群里刷屏靠谱。”
-        <cite>—— 2024 级 软件工程系 陈同学</cite>
+        <cite>—— 浙江工商大学 · 软件工程系 陈同学</cite>
       </blockquote>
     </aside>
 
@@ -171,8 +172,8 @@ async function submit() {
   gap: var(--space-10);
   padding: var(--space-12) var(--space-16);
   background:
-    radial-gradient(900px 500px at 10% 0%, rgba(22, 107, 87, 0.16), transparent 60%),
-    radial-gradient(700px 400px at 100% 100%, rgba(232, 174, 82, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 10% 0%, rgba(18, 74, 134, 0.16), transparent 60%),
+    radial-gradient(700px 400px at 100% 100%, rgba(138, 154, 59, 0.18), transparent 60%),
     linear-gradient(160deg, #fbfcfb, #eef3f0);
   border-right: 1px solid var(--line);
   overflow: hidden;
@@ -192,6 +193,26 @@ async function submit() {
 
 .login__pitch {
   margin-top: auto;
+}
+
+.login__school {
+  margin: 0 0 10px;
+  color: var(--zjsu-blue-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.login__school span {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--zjsu-olive-100);
+  border-radius: var(--radius-pill);
+  background: var(--zjsu-olive-50);
+  color: var(--zjsu-olive-600);
+  font-size: 10px;
+  letter-spacing: 0.12em;
 }
 
 .login__pitch h1 {
